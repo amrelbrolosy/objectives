@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Caveat:wght@500&family=Pacifico&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#fff);--fade:light-dark(rgba(0,0,0,.58),rgba(255,255,255,.62));--line:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.16));--soft:light-dark(#f4f4f2,#181818);--btn:light-dark(#000,#fff);--btn-ink:light-dark(#fff,#000);
+:root{color-scheme:light;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#fff);--fade:light-dark(rgba(0,0,0,.58),rgba(255,255,255,.62));--line:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.16));--soft:light-dark(#f4f4f2,#181818);--btn:light-dark(#000,#fff);--btn-ink:light-dark(#fff,#000);
 --y:#FFD016;--n-y:#FFD966;--n-g:#85E0A3;--n-p:#FFBDF2;--n-b:#80CAFF;--n-r:#FFAFA3;--n-s:#AFBCCF;
 --sans:"Inter Tight",Arial,sans-serif;--serif:"Newsreader","Times New Roman",serif;--hand:"Caveat",cursive;--nav:72px;--ease:cubic-bezier(.25,.46,.45,.94)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--nav)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -193,8 +193,6 @@ h1,h2,h3,h4,p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
 .foot2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;margin-top:26px}
 @media(max-width:900px){.foot2{grid-template-columns:minmax(0,1fr)}}
 .ask{border-radius:12px;padding:clamp(22px,2.6vw,30px);background:#000;color:#fff;display:flex;flex-direction:column;gap:14px}
-:root[data-theme=dark] .ask{background:#1c1c1c}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ask{background:#1c1c1c}}
 .ask .hand{color:var(--y)}.ask p.q{font:400 clamp(22px,2.4vw,28px)/1.28 var(--serif)}
 .ask a{margin-top:auto;align-self:flex-start;font-size:15px;font-weight:500;text-underline-offset:4px;opacity:.8}.ask a:hover{opacity:1}
 </style>
