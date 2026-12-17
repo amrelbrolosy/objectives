@@ -144,9 +144,11 @@ h1,h2,h3,h4,p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
 <style>
 .objectives{border-top:1px solid var(--line)}
 .bar{position:sticky;top:var(--nav);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;gap:10px;padding-block:12px;overflow-x:auto;scrollbar-width:none}
+.bar .wrap{max-width:none;display:flex;gap:10px;padding-block:12px;padding-inline:clamp(16px,4vw,32px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+.bar .wrap.can-drag{cursor:grab}.bar .wrap.dragging{cursor:grabbing}.bar .wrap.dragging a{pointer-events:none}
+.bar a:first-child{margin-left:auto}.bar a:last-child{margin-right:auto}
 .bar .wrap::-webkit-scrollbar{display:none}
-.bar a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font:500 15px/1 var(--sans);text-decoration:none;transition:background-color .25s,color .25s,box-shadow .25s}
+.bar a{flex:none;user-select:none;-webkit-user-drag:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font:500 15px/1 var(--sans);text-decoration:none;transition:background-color .25s,color .25s,box-shadow .25s}
 .bar a i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .bar a:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .bar a[aria-current]{background:var(--btn);color:var(--btn-ink);box-shadow:none}
@@ -596,12 +598,13 @@ document.querySelectorAll('.rise, #sideNote').forEach(el => reduce ? el.classLis
 
 /* ---------- smooth anchor scroll (distance-based duration, ease in-out cubic) ---------- */
 const ease = t => t < .5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
-let anim = 0;
+let anim = 0, locked = false;
 function smoothTo(el) {
+  lockTo(el);
   const navH = document.querySelector('.nav').offsetHeight;
   const bar = el.closest('#horizons, #pillars') && !el.classList.contains('pillar') ? (el.closest('#horizons') ? document.querySelector('#roadmap .bar') : document.querySelector('#objectives .bar')) : null;
   const start = scrollY, target = el.getBoundingClientRect().top + scrollY - navH - (bar ? bar.offsetHeight : 0) + 1;
-  if (reduce) { scrollTo(0, target); return; }
+  if (reduce) { scrollTo(0, target); locked = false; sync(); return; }
   const dur = clamp(Math.abs(target - start) * .5, 500, 3000);
   const id = ++anim; let t0 = null;
   const step = now => {
@@ -609,11 +612,11 @@ function smoothTo(el) {
     t0 ??= now;
     const p = Math.min((now - t0) / dur, 1);
     scrollTo(0, start + (target - start) * ease(p));
-    if (p < 1) requestAnimationFrame(step);
+    if (p < 1) requestAnimationFrame(step); else { locked = false; sync(); }
   };
   requestAnimationFrame(step);
 }
-['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { anim++; }, { passive: true }));
+['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, e => { if (e.target.closest?.('.bar') && ev !== 'keydown') return; if (locked) { anim++; locked = false; } }, { passive: true }));
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
@@ -623,22 +626,61 @@ document.addEventListener('click', e => {
   smoothTo(el);
 });
 
-/* ---------- active states ---------- */
+/* ---------- active states (menu links + tab rows) ---------- */
 const navLinks = [...document.querySelectorAll('.links a')];
-const chips = [...document.querySelectorAll('.bar a')];
-const setChip = id => chips.forEach(l => {
-  if (l.closest('.wrap') !== document.querySelector(`.bar a[data-s="${id}"]`)?.closest('.wrap')) return;
-  const on = l.dataset.s === id;
-  l.toggleAttribute('aria-current', on);
-  if (on) { const w = l.parentElement; w.scrollTo({ left: l.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' }); }
+const NAV_IDS = ['intro', 'scope', 'p1', 'p2', 'p3', 'roadmap', 'discuss'];
+const ROWS = [document.getElementById('abar'), document.getElementById('hbar')].map(w => ({ w, ids: [...w.querySelectorAll('a')].map(a => a.dataset.s) }));
+const currentOf = ids => { const line = innerHeight * .45; let cur = null; for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) cur = id; } return cur; };
+const setNav = id => navLinks.forEach(l => l.toggleAttribute('aria-current', l.getAttribute('href') === '#' + id));
+function edges(w) {
+  const max = w.scrollWidth - w.clientWidth;
+  w.style.setProperty('--fl', w.scrollLeft > 2 ? '48px' : '0px');
+  w.style.setProperty('--fr', w.scrollLeft < max - 2 ? '48px' : '0px');
+  w.classList.toggle('can-drag', max > 2);
+}
+function setRow(row, id) {
+  let hit = null;
+  row.w.querySelectorAll('a').forEach(l => { const on = l.dataset.s === id; if (on) hit = l; if (on !== l.hasAttribute('aria-current')) l.toggleAttribute('aria-current', on); });
+  if (!hit || row.last === id) return;
+  row.last = id;
+  const w = row.w, wr = w.getBoundingClientRect(), lr = hit.getBoundingClientRect();
+  if (lr.left >= wr.left + 48 && lr.right <= wr.right - 48) return;
+  const rel = lr.left - wr.left + w.scrollLeft;
+  w.scrollTo({ left: rel - (w.clientWidth - hit.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+}
+function lockTo(el) {
+  locked = true;
+  const row = ROWS.find(r => r.ids.includes(el.id));
+  if (row) setRow(row, el.id);
+  const sec = NAV_IDS.includes(el.id) ? el.id : NAV_IDS.find(id => document.getElementById(id)?.contains(el));
+  if (sec) setNav(sec);
+}
+function sync() {
+  if (locked) return;
+  setNav(currentOf(NAV_IDS));
+  ROWS.forEach(r => setRow(r, currentOf(r.ids)));
+}
+let spyTick = false;
+addEventListener('scroll', () => { if (!spyTick) { spyTick = true; requestAnimationFrame(() => { spyTick = false; sync(); }); } }, { passive: true });
+addEventListener('resize', () => { ROWS.forEach(r => edges(r.w)); sync(); }, { passive: true });
+
+/* drag the tab rows sideways with a mouse; touch and trackpads scroll natively */
+ROWS.forEach(({ w }) => {
+  let d = null, block = false;
+  w.querySelectorAll('a').forEach(a => { a.draggable = false; });
+  w.addEventListener('scroll', () => edges(w), { passive: true });
+  w.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0 && w.scrollWidth > w.clientWidth) d = { x: e.clientX, s: w.scrollLeft, moved: false }; });
+  addEventListener('pointermove', e => {
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) > 5) { d.moved = true; w.classList.add('dragging'); }
+    if (d.moved) w.scrollLeft = d.s - dx;
+  });
+  addEventListener('pointerup', () => { if (d?.moved) block = true; d = null; w.classList.remove('dragging'); });
+  w.addEventListener('click', e => { if (block) { block = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  edges(w);
 });
-const navObs = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  navLinks.forEach(l => l.toggleAttribute('aria-current', l.getAttribute('href') === '#' + e.target.id));
-}), { rootMargin: '-40% 0px -55% 0px' });
-['intro', 'scope', 'p1', 'p2', 'p3', 'roadmap', 'discuss'].forEach(id => navObs.observe(document.getElementById(id)));
-const chipObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setChip(e.target.id); }), { rootMargin: '-40% 0px -55% 0px' });
-[...ART.map(a => a.id), ...HZ.map(h => h.id)].forEach(id => chipObs.observe(document.getElementById(id)));
+sync();
 
 /* ---------- agreement checklist ---------- */
 const boxes = [...document.querySelectorAll('.chk input')];
