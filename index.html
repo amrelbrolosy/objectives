@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My next 12 months</title>
-<meta name="claude:search" content="A personal objectives site for a senior UI/UX designer: six objectives under three pillars, each with scope, outcomes, measures and targets, plus a roadmap of milestones at 3 and 6 months and a checklist of points to agree. Visitors scroll past a board of pastel sticky notes that drift at different speeds and colourful rounded milestone cards. Bold oversized type, a serif lead, handwritten notes and black pill buttons, like a course landing page or a performance-review OKR plan.">
+<meta name="claude:search" content="A personal objectives site for a senior UI/UX designer: five objectives under three pillars, each with scope, outcomes, measures and targets, plus a roadmap of milestones at 3 and 6 months and a checklist of points to agree. Visitors scroll past a board of pastel sticky notes that drift at different speeds and colourful rounded milestone cards. Bold oversized type, a serif lead, handwritten notes and black pill buttons, like a course landing page or a performance-review OKR plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Caveat:wght@500&family=Pacifico&display=swap">
@@ -79,7 +79,7 @@ h1,h2,h3,h4,p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
     <div class="head">
       <p class="hand intro-hand">Introducing my…</p>
       <h1 class="big">Goals and Objectives</h1>
-      <p class="lead"><em>Six objectives under three pillars</em>, for my goal-setting discussion with Heba on 17 December 2026, 3:30 PM to 4:00 PM.</p>
+      <p class="lead"><em>Five objectives under three pillars</em>, for my goal-setting discussion with Heba on 17 December 2026, 3:30 PM to 4:00 PM.</p>
       <a class="pill" href="#p1">Explore the objectives</a>
       <div class="side-note hand" id="sideNote">Outcomes, measures and targets are proposals for us to agree
         <svg viewBox="0 0 92 46" aria-hidden="true"><path pathLength="1" d="M2 4c14 30 46 38 80 26m0 0l-11-8m11 8l-12 6"/></svg>
@@ -473,7 +473,7 @@ const ART = [
 ];
 ART.sort((x, y) => x.n.localeCompare(y.n));
 /* hidden objectives: remove a number from this list to show it again */
-const HIDDEN = ['1.2', '1.4', '3.3'];
+const HIDDEN = ['1.2', '1.4', '3.1', '3.3'];
 for (let i = ART.length - 1; i >= 0; i--) if (HIDDEN.includes(ART[i].n)) ART.splice(i, 1);
 
 /* ---------- objective illustrations (same line style as 1.1) ---------- */
@@ -554,9 +554,9 @@ const POS = [[33.5, 62, .15, -.15], [16, 0, 0, 0], [0, 40, -.1, .3], [59, 9, -.3
 const ORDER = ['a14', 'a11', 'a31', 'a22', 'a12', 'a32', 'a13', 'a21', 'a33'];
 const canvas = document.getElementById('canvas');
 /* layout used while objectives are hidden, in board order */
-const POS_SHORT = [[20, 2, 0, 0], [0, 42, -.1, .3], [58, 8, -.3, .1], [75, 26, .6, -.2], [52, 56, 0, 0], [26, 36, -.5, -.1]];
+const POS_SHORT = { a14: [16, 2, 0, 0], a21: [4, 46, .6, -.2], a22: [56, 6, -.3, .1], a12: [74, 30, .6, -.2], a32: [40, 40, -.5, -.1] };
 const SHOWN = ORDER.filter(id => ART.some(x => x.id === id));
-const SPOTS = SHOWN.length === ORDER.length ? POS : POS_SHORT;
+const SPOTS = SHOWN.length === ORDER.length ? POS : SHOWN.map((id, i) => POS_SHORT[id] || POS[ORDER.indexOf(id)]);
 canvas.innerHTML = SHOWN.map((id, i) => { const a = ART.find(x => x.id === id), [x, y, f, t] = SPOTS[i] || POS[i];
   return `<a class="note" href="#${a.id}" data-f="${f}" data-t="${t}" style="left:${x}%;top:${y}%"><div class="card" style="--c:var(--${a.c})"><b>${a.t}</b><span>${a.hook}</span><small>${a.n} · ${PIL[a.p].short}</small></div></a>`; }).join('');
 
