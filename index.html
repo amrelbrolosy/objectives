@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My next 12 months</title>
-<meta name="claude:search" content="A personal objectives site for a senior UI/UX designer: six objectives under three pillars, each with scope, outcomes, measures and targets, plus a roadmap of milestones at 3, 6, 9 and 12 months and a checklist of points to agree. Visitors scroll past a board of pastel sticky notes that drift at different speeds and colourful rounded milestone cards. Bold oversized type, a serif lead, handwritten notes and black pill buttons, like a course landing page or a performance-review OKR plan.">
+<meta name="claude:search" content="A personal objectives site for a senior UI/UX designer: six objectives under three pillars, each with scope, outcomes, measures and targets, plus a roadmap of milestones at 3 and 6 months and a checklist of points to agree. Visitors scroll past a board of pastel sticky notes that drift at different speeds and colourful rounded milestone cards. Bold oversized type, a serif lead, handwritten notes and black pill buttons, like a course landing page or a performance-review OKR plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Caveat:wght@500&family=Pacifico&display=swap">
@@ -133,7 +133,7 @@ h1,h2,h3,h4,p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
         <li>Objective: what I commit to</li>
         <li>Scope: what it covers and what it does not</li>
         <li>What success looks like: three outcomes</li>
-        <li>How I will get there: 90 days, mid-year, year-end</li>
+        <li>How I will get there: 90 days and mid-year</li>
         <li>How we will measure it: proposed targets</li>
         <li>Support I need and one question for Heba</li>
       </ol>
@@ -229,8 +229,8 @@ h1,h2,h3,h4,p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
 <section class="roadmap" id="roadmap">
   <div class="wrap">
     <div class="head">
-      <h2 class="big">Four Checkpoints</h2>
-      <p class="lead">Each objective moves through <em>first 90 days, mid-year and year-end</em>, with a check-in at month 9 against the measures that run all year.</p>
+      <h2 class="big">Two Checkpoints</h2>
+      <p class="lead">Each objective moves through <em>the first 90 days and mid-year</em>, with a clear milestone at each.</p>
       <a class="pill" href="#m3">Start at 3 months</a>
     </div>
   </div>
@@ -587,11 +587,14 @@ const HZ = [
   { id: 'm9', n: 9, c: 'n-p', tag: 'Month 9 check-in', title: 'On track against the measures', hand: 'Checked against the targets that run all year.', k: a => a.m9 },
   { id: 'm12', n: 12, c: 'n-b', tag: 'By year-end', title: 'Review and hand over', hand: 'Show the results and pass on what works.', k: a => a.plan[2] }
 ];
+/* hidden checkpoints: remove an id from this list to show it again */
+const HZ_HIDDEN = ['m9', 'm12'];
+for (let i = HZ.length - 1; i >= 0; i--) if (HZ_HIDDEN.includes(HZ[i].id)) HZ.splice(i, 1);
 document.getElementById('hbar').innerHTML = HZ.map(h => `<a href="#${h.id}" data-s="${h.id}" style="--c:var(--${h.c})"><i></i>${h.n} months</a>`).join('');
 document.getElementById('horizons').innerHTML = HZ.map((h, hi) => `<section class="hz" id="${h.id}" style="--c:var(--${h.c})">
 <div class="hz-top"><p class="hz-num" aria-label="${h.n} months">${h.n}<sup>months</sup></p><div class="hz-copy"><span class="tag">${h.tag}</span><h3>${h.title}</h3><p class="hand">${h.hand}</p></div></div>
 <div class="hgrid">${PIL.map((p, pi) => `<article class="tcard rise">
-<div class="pips" aria-label="Checkpoint ${hi + 1} of 4">${[0, 1, 2, 3].map(k => `<span class="${k <= hi ? 'on' : ''}"></span>`).join('')}</div>
+<div class="pips" aria-label="Checkpoint ${hi + 1} of ${HZ.length}">${HZ.map((_, k) => k).map(k => `<span class="${k <= hi ? 'on' : ''}"></span>`).join('')}</div>
 <ul>${ART.filter(a => a.p === pi).map(a => `<li><b>${a.n} ${a.s}</b>${h.k(a)}</li>`).join('')}</ul>
 <div class="who"><div><b>${p.short}</b><span>Objectives ${ART.filter(a => a.p === pi).map(a => a.n).join(', ')}</span></div><div class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${p.icon}</svg></div></div>
 </article>`).join('')}</div></section>`).join('');
