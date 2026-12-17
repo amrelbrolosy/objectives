@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My next 12 months</title>
-<meta name="claude:search" content="A personal objectives site for a senior UI/UX designer: eight objectives under three pillars, each with scope, outcomes, measures and targets, plus a roadmap of milestones at 3, 6, 9 and 12 months and a checklist of points to agree. Visitors scroll past a board of pastel sticky notes that drift at different speeds and colourful rounded milestone cards. Bold oversized type, a serif lead, handwritten notes and black pill buttons, like a course landing page or a performance-review OKR plan.">
+<meta name="claude:search" content="A personal objectives site for a senior UI/UX designer: six objectives under three pillars, each with scope, outcomes, measures and targets, plus a roadmap of milestones at 3, 6, 9 and 12 months and a checklist of points to agree. Visitors scroll past a board of pastel sticky notes that drift at different speeds and colourful rounded milestone cards. Bold oversized type, a serif lead, handwritten notes and black pill buttons, like a course landing page or a performance-review OKR plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Caveat:wght@500&family=Pacifico&display=swap">
@@ -79,7 +79,7 @@ h1,h2,h3,h4,p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
     <div class="head">
       <p class="hand intro-hand">Introducing my…</p>
       <h1 class="big">Goals and Objectives</h1>
-      <p class="lead"><em>Nine objectives under three pillars</em>, for my goal-setting discussion with Heba on 17 December 2026, 3:30 PM to 4:00 PM.</p>
+      <p class="lead"><em>Six objectives under three pillars</em>, for my goal-setting discussion with Heba on 17 December 2026, 3:30 PM to 4:00 PM.</p>
       <a class="pill" href="#p1">Explore the objectives</a>
       <div class="side-note hand" id="sideNote">Outcomes, measures and targets are proposals for us to agree
         <svg viewBox="0 0 92 46" aria-hidden="true"><path pathLength="1" d="M2 4c14 30 46 38 80 26m0 0l-11-8m11 8l-12 6"/></svg>
@@ -243,6 +243,7 @@ h1,h2,h3,h4,p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
 .discuss .head{padding:clamp(56px,9vw,112px) 0 0}
 .discuss .pill{background:#fff;color:#000}.discuss .pill:hover,.discuss .pill:focus-visible{background:var(--y)}
 .agree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:1000px;margin:0 auto}
+.agree>[hidden]{display:none}.agree:has(>.chk[hidden]){grid-template-columns:minmax(0,1fr);max-width:640px}
 .agree>div{border-radius:12px;padding:clamp(24px,3vw,36px);background:#161616}
 .agree h3{font:700 24px/1.1 var(--sans);letter-spacing:-.02em;margin-bottom:8px}
 .agree .count{display:block;margin-bottom:12px;color:var(--y)}
@@ -304,7 +305,7 @@ h1,h2,h3,h4,p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
 <section class="discuss" id="discuss">
   <div class="wrap">
     <div class="agree">
-      <div class="chk"><h3>What I’d like us to agree</h3><span class="hand count" id="count" aria-live="polite">0 of 4 agreed</span>
+      <div class="chk" hidden><h3>What I’d like us to agree</h3><span class="hand count" id="count" aria-live="polite">0 of 4 agreed</span>
         <label><input type="checkbox" checked id="agree-1"><span>The three pillars and how we prioritise them</span></label>
         <label><input type="checkbox" checked id="agree-2"><span>Measures and proposed targets for each objective</span></label>
         <label><input type="checkbox" checked id="agree-3"><span>Which 1–2 team members I will mentor</span></label>
@@ -471,6 +472,9 @@ const ART = [
   q: 'Which AI tools and data rules should I follow for client work?' }
 ];
 ART.sort((x, y) => x.n.localeCompare(y.n));
+/* hidden objectives: remove a number from this list to show it again */
+const HIDDEN = ['1.2', '1.4', '3.3'];
+for (let i = ART.length - 1; i >= 0; i--) if (HIDDEN.includes(ART[i].n)) ART.splice(i, 1);
 
 /* ---------- objective illustrations (same line style as 1.1) ---------- */
 const SK = 'stroke="var(--ink)" stroke-width="1.6"';
@@ -549,7 +553,11 @@ ART.forEach(a => { a.ill ||= ILL[a.id]; });
 const POS = [[33.5, 62, .15, -.15], [16, 0, 0, 0], [0, 40, -.1, .3], [59, 9, -.3, .1], [74, 21, .6, -.2], [55, 52, 0, 0], [34, 27, -.5, -.1], [9, 66, .6, -.2], [76, 63, -.2, .35]];
 const ORDER = ['a14', 'a11', 'a31', 'a22', 'a12', 'a32', 'a13', 'a21', 'a33'];
 const canvas = document.getElementById('canvas');
-canvas.innerHTML = ORDER.map((id, i) => { const a = ART.find(x => x.id === id), [x, y, f, t] = POS[i];
+/* layout used while objectives are hidden, in board order */
+const POS_SHORT = [[20, 2, 0, 0], [0, 42, -.1, .3], [58, 8, -.3, .1], [75, 26, .6, -.2], [52, 56, 0, 0], [26, 36, -.5, -.1]];
+const SHOWN = ORDER.filter(id => ART.some(x => x.id === id));
+const SPOTS = SHOWN.length === ORDER.length ? POS : POS_SHORT;
+canvas.innerHTML = SHOWN.map((id, i) => { const a = ART.find(x => x.id === id), [x, y, f, t] = SPOTS[i] || POS[i];
   return `<a class="note" href="#${a.id}" data-f="${f}" data-t="${t}" style="left:${x}%;top:${y}%"><div class="card" style="--c:var(--${a.c})"><b>${a.t}</b><span>${a.hook}</span><small>${a.n} · ${PIL[a.p].short}</small></div></a>`; }).join('');
 
 /* ---------- objectives ---------- */
@@ -585,7 +593,7 @@ document.getElementById('horizons').innerHTML = HZ.map((h, hi) => `<section clas
 <div class="hgrid">${PIL.map((p, pi) => `<article class="tcard rise">
 <div class="pips" aria-label="Checkpoint ${hi + 1} of 4">${[0, 1, 2, 3].map(k => `<span class="${k <= hi ? 'on' : ''}"></span>`).join('')}</div>
 <ul>${ART.filter(a => a.p === pi).map(a => `<li><b>${a.n} ${a.s}</b>${h.k(a)}</li>`).join('')}</ul>
-<div class="who"><div><b>${p.short}</b><span>Objectives ${pi + 1}.1 – ${pi + 1}.${ART.filter(a => a.p === pi).length}</span></div><div class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${p.icon}</svg></div></div>
+<div class="who"><div><b>${p.short}</b><span>Objectives ${ART.filter(a => a.p === pi).map(a => a.n).join(', ')}</span></div><div class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${p.icon}</svg></div></div>
 </article>`).join('')}</div></section>`).join('');
 
 /* ---------- reveal: fade up 100px over 1s once the top passes 90% of the viewport ---------- */
