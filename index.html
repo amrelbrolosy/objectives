@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My next 12 months</title>
+<meta name="claude:search" content="A personal objectives site for a senior UI/UX designer: eight objectives under three pillars, each with scope, outcomes, measures and targets, plus a roadmap of milestones at 3, 6, 9 and 12 months and a checklist of points to agree. Visitors scroll past a board of pastel sticky notes that drift at different speeds and colourful rounded milestone cards. Bold oversized type, a serif lead, handwritten notes and black pill buttons, like a course landing page or a performance-review OKR plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Caveat:wght@500&family=Pacifico&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#fff);--fade:light-dark(rgba(0,0,0,.58),rgba(255,255,255,.62));--line:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.16));--soft:light-dark(#f4f4f2,#181818);--btn:light-dark(#000,#fff);--btn-ink:light-dark(#fff,#000);
+--y:#FFD016;--n-y:#FFD966;--n-g:#85E0A3;--n-p:#FFBDF2;--n-b:#80CAFF;--n-r:#FFAFA3;--n-s:#AFBCCF;
+--sans:"Inter Tight",Arial,sans-serif;--serif:"Newsreader","Times New Roman",serif;--hand:"Caveat",cursive;--nav:72px;--ease:cubic-bezier(.25,.46,.45,.94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--nav)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.big{font:700 clamp(52px,10vw,128px)/.86 var(--sans);letter-spacing:-.045em;text-wrap:balance}
+.lead{font:400 clamp(20px,2.2vw,24px)/1.32 var(--serif);max-width:32em;text-wrap:pretty}.lead em{font-style:italic}
+.hand{font:500 clamp(19px,1.9vw,23px)/1.15 var(--hand)}
+.head{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;padding:clamp(56px,9vw,112px) 0 clamp(44px,6vw,80px)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;border:0;background:var(--btn);color:var(--btn-ink);font:700 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
+.pill:hover,.pill:focus-visible{background:var(--y);color:#000}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rise{opacity:0;transform:translate3d(0,100px,0);transition:opacity 1s var(--ease),transform 1s var(--ease)}.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:50;height:var(--nav);background:#000;color:#fff}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:24px}
+.brand{font:700 16px/1.2 var(--sans);text-decoration:none;flex:none}.brand span{display:block;font-weight:400;font-size:13px;opacity:.65}
+.links{display:flex;gap:24px;margin:0 auto}
+.links a{position:relative;font-size:15px;text-decoration:none;padding:10px 0;opacity:.8;transition:opacity .2s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.65,0,.35,1)}
+.links a:hover,.links a[aria-current]{opacity:1}.links a[aria-current]::after{transform:scaleX(1)}
+.nav .pill{min-height:44px;padding:0 20px;font-size:15px;background:#000;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.nav .pill:hover,.nav .pill:focus-visible{background:var(--y);color:#000;box-shadow:none}
+@media(max-width:980px){.links{display:none}.nav .pill{margin-left:auto}}
+</style>
+<nav class="nav" aria-label="Page">
+  <div class="wrap">
+    <a class="brand" href="#intro">Amr El-Brolosy<span>Senior 2 UI/UX Designer · EY AI Hub</span></a>
+    <div class="links">
+      <a href="#scope">Scope</a>
+      <a href="#p1">Leadership</a>
+      <a href="#p2">Soft skills</a>
+      <a href="#p3">Technical</a>
+      <a href="#roadmap">Roadmap</a>
+    </div>
+    <a class="pill" href="#discuss">Discussion</a>
+  </div>
+</nav>
+<div class="strap" aria-hidden="true"></div>
+
+<style>
+.board{padding-bottom:clamp(72px,10vw,140px)}
+.intro-hand{position:absolute;top:clamp(40px,7.4vw,92px);left:50%;transform:translateX(calc(-1 * min(40vw,440px)));rotate:-4deg}
+.side-note{position:absolute;left:0;top:64%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;rotate:-6deg;max-width:13em}
+.side-note svg{width:92px;height:46px;margin:6px 0 0 70px;overflow:visible}
+.side-note path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1) .4s}
+.side-note.in path{stroke-dashoffset:0}
+@media(max-width:1000px){.side-note{position:static;rotate:-3deg;align-items:center;text-align:center;margin-top:4px;max-width:none}.side-note svg{display:none}.intro-hand{position:static;transform:none;margin-bottom:-12px}}
+.canvas{position:relative;max-width:1000px;margin:0 auto;aspect-ratio:1000/720}
+.note{position:absolute;width:24%;will-change:transform;text-decoration:none;color:#000}
+.card{aspect-ratio:1;display:flex;flex-direction:column;gap:8px;padding:clamp(14px,2vw,20px);background:var(--c);box-shadow:0 8px 10px rgba(0,0,0,.08),0 3px 5px rgba(0,0,0,.04),0 2.5px 2px rgba(0,0,0,.02)}
+.card b{font:700 clamp(15px,1.7vw,18px)/1.2 var(--sans);letter-spacing:-.01em}
+.card span{font-size:clamp(13px,1.4vw,15px);line-height:1.4}
+.card small{margin-top:auto;font-size:14px;color:rgba(0,0,0,.45)}
+@media(max-width:760px){.canvas{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.note{position:static;width:auto}.note:nth-child(even){margin-top:44px}.card{aspect-ratio:auto;min-height:190px}.card small{font-size:13px}}
+</style>
+<header class="board" id="intro">
+  <div class="wrap">
+    <div class="head">
+      <p class="hand intro-hand">Introducing my…</p>
+      <h1 class="big">Next 12 Months</h1>
+      <p class="lead"><em>Nine objectives under three pillars</em>, for my goal-setting discussion with Heba on 17 December 2026, 3:30 PM to 4:00 PM.</p>
+      <a class="pill" href="#p1">Explore the objectives</a>
+      <div class="side-note hand" id="sideNote">Outcomes, measures and targets are proposals for us to agree
+        <svg viewBox="0 0 92 46" aria-hidden="true"><path pathLength="1" d="M2 4c14 30 46 38 80 26m0 0l-11-8m11 8l-12 6"/></svg>
+      </div>
+    </div>
+    <div class="canvas" id="canvas" data-par aria-label="The nine objectives"></div>
+  </div>
+</header>
+
+<style>
+.strap{height:10px;background:var(--y)}
+</style>
+
+
+<style>
+.scope{border-top:1px solid var(--line);padding-bottom:clamp(72px,10vw,128px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.tc{border-radius:12px;padding:clamp(22px,2.6vw,30px);background:var(--c);color:#000}
+.tc h3{font:700 clamp(24px,2.4vw,30px)/1.05 var(--sans);letter-spacing:-.02em;margin-bottom:18px}
+.dots li{position:relative;padding:10px 0 10px 26px;border-top:1px solid rgba(0,0,0,.14);font-size:17px;line-height:1.45}
+.dots li::before{content:"";position:absolute;left:2px;top:18px;width:10px;height:10px;border-radius:50%;background:#000}
+.dots.x li::before{background:none;box-shadow:inset 0 0 0 1.6px #000}
+.build{margin-top:clamp(40px,5vw,64px)}
+.build>p{text-align:center;margin-bottom:20px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{counter-increment:s;padding:16px;background:var(--soft);border-radius:12px;font-size:16px;line-height:1.35}
+.steps li::before{content:counter(s);display:block;font:500 28px/1 var(--hand);margin-bottom:8px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="scope" id="scope">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="big">What This Covers</h2>
+      <p class="lead">My <em>personal development objectives</em> for the coming performance year at EY AI Hub, and what stays outside them.</p>
+    </div>
+    <div class="two">
+      <div class="tc rise" style="--c:var(--n-g)"><h3>In scope</h3><ul class="dots">
+        <li>My personal development objectives for the coming performance year at EY AI Hub</li>
+        <li>For each objective: its scope, expected outcomes, phased plan, measures with proposed targets, and the support I need</li>
+        <li>Points to agree with Heba and the support I am asking for</li></ul></div>
+      <div class="tc rise" style="--c:var(--n-s)"><h3>Out of scope</h3><ul class="dots x">
+        <li>Project delivery commitments and client deadlines, which are tracked in project plans</li>
+        <li>Performance ratings and compensation</li>
+        <li>Team or AI Hub targets that I do not own</li></ul></div>
+    </div>
+    <div class="build">
+      <p class="hand">Every objective follows the same six parts</p>
+      <ol class="steps">
+        <li>Objective: what I commit to</li>
+        <li>Scope: what it covers and what it does not</li>
+        <li>What success looks like: three outcomes</li>
+        <li>How I will get there: 90 days, mid-year, year-end</li>
+        <li>How we will measure it: proposed targets</li>
+        <li>Support I need and one question for Heba</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.objectives{border-top:1px solid var(--line)}
+.bar{position:sticky;top:var(--nav);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;padding-block:12px;overflow-x:auto;scrollbar-width:none}
+.bar .wrap::-webkit-scrollbar{display:none}
+.bar a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font:500 15px/1 var(--sans);text-decoration:none;transition:background-color .25s,color .25s,box-shadow .25s}
+.bar a i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.bar a:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.bar a[aria-current]{background:var(--btn);color:var(--btn-ink);box-shadow:none}
+.pillar .head{padding-bottom:clamp(24px,4vw,48px)}
+.art{padding:clamp(48px,6vw,80px) 0;border-top:1px solid var(--line)}
+.pillar .art:first-of-type{border-top:0}
+.art-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 56px;align-items:start;margin-bottom:clamp(28px,4vw,44px)}
+.art-obj{display:grid;gap:16px;align-self:center}
+.art-obj mark{background:none;color:inherit;box-shadow:inset 0 -.38em 0 var(--c);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.art-ill{margin-top:clamp(20px,3vw,32px);max-width:340px}
+.art-ill svg{display:block;width:100%;height:auto;overflow:visible}
+.art-ill line,.art-ill path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.art-ill .hl{font:500 19px var(--hand);fill:var(--ink)}
+.art-n{display:inline-block;padding:2px 12px;background:var(--c);color:#000;rotate:-2deg;font:500 24px/1.3 var(--hand);margin-bottom:14px}
+.art-head h3{font:700 clamp(36px,4.6vw,60px)/.95 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+.art-sub{font-size:.75em;letter-spacing:-.025em}
+.art-cap{display:block;margin-top:12px;letter-spacing:0;color:var(--fade)}
+@media(max-width:860px){.art-head{grid-template-columns:minmax(0,1fr)}}
+.label{display:block;margin-bottom:14px;color:var(--fade)}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-bottom:clamp(36px,5vw,56px)}
+.outs .card{aspect-ratio:auto;min-height:clamp(150px,16vw,200px);color:#000;will-change:transform}
+.outs .card:nth-child(2){margin-top:28px}.outs .card:nth-child(3){margin-top:10px}
+@media(max-width:640px){.outs{grid-template-columns:minmax(0,1fr)}.outs .card{min-height:0}.outs .card:nth-child(n){margin-top:0}}
+.cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:26px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{border-radius:12px;padding:clamp(22px,2.6vw,30px);background:var(--soft)}
+.box h4{font:700 22px/1.1 var(--sans);letter-spacing:-.015em;margin-bottom:16px}
+.box .dots li{border-color:var(--line)}.box .dots li::before{background:var(--ink)}.box .dots.x li::before{background:none;box-shadow:inset 0 0 0 1.6px var(--ink)}
+.box .dots li b{font-weight:500}
+.kpi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.kpi-sep{border:0;border-top:1px solid var(--line);margin:14px 0 0}.kpi-sep+.kpi{border-top:0}
+.kpi b{font-size:17px}.kpi p{grid-column:1;font-size:15px;line-height:1.45;color:var(--fade)}
+.kpi span{grid-row:1/3;grid-column:2;align-self:center;padding:6px 12px;border-radius:999px;background:var(--c);color:#000;font:500 14px/1.2 var(--sans);white-space:nowrap}
+@media(max-width:480px){.kpi{grid-template-columns:minmax(0,1fr)}.kpi span{grid-row:auto;grid-column:1;justify-self:start;margin-top:6px}}
+.prac{margin-top:clamp(36px,5vw,56px)}
+.prac h4{font:700 clamp(24px,2.6vw,32px)/1.05 var(--sans);letter-spacing:-.025em;margin-bottom:20px}
+.prac .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+@media(max-width:900px){.prac .grid{grid-template-columns:minmax(0,1fr)}}
+.pc{display:flex;flex-direction:column;gap:14px;border-radius:12px;padding:clamp(22px,2.6vw,30px);background:var(--c);color:#000}
+.pc h5{margin:0;font:700 20px/1.15 var(--sans)}
+.pc dt{font-size:13px;font-weight:500;color:rgba(0,0,0,.55);margin-bottom:4px}.pc dd{margin:0;font-size:16px;line-height:1.45}
+.pc dd li{padding-left:16px;position:relative}.pc dd li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:#000}
+.prac .hand{margin-top:16px;color:var(--fade)}
+.foot2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;margin-top:26px}
+@media(max-width:900px){.foot2{grid-template-columns:minmax(0,1fr)}}
+.ask{border-radius:12px;padding:clamp(22px,2.6vw,30px);background:#000;color:#fff;display:flex;flex-direction:column;gap:14px}
+:root[data-theme=dark] .ask{background:#1c1c1c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ask{background:#1c1c1c}}
+.ask .hand{color:var(--y)}.ask p.q{font:400 clamp(22px,2.4vw,28px)/1.28 var(--serif)}
+.ask a{margin-top:auto;align-self:flex-start;font-size:15px;font-weight:500;text-underline-offset:4px;opacity:.8}.ask a:hover{opacity:1}
+</style>
+<div class="objectives" id="objectives">
+  <nav class="bar" aria-label="Objectives"><div class="wrap" id="abar"></div></nav>
+  <div id="pillars"></div>
+</div>
+
+<style>
+.roadmap{border-top:1px solid var(--line)}
+.hz{padding:clamp(56px,8vw,104px) 0 0}
+.hz:last-child{padding-bottom:clamp(72px,10vw,128px)}
+.hz-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.hz-num{font:700 clamp(88px,14vw,184px)/.78 var(--sans);letter-spacing:-.06em}
+.hz-num sup{font-size:.2em;letter-spacing:-.02em;vertical-align:top;position:relative;top:.35em;margin-left:.15em}
+.hz-copy{display:grid;gap:6px;padding-bottom:6px}
+.hz-copy h3{font:700 clamp(28px,3.4vw,44px)/1.02 var(--sans);letter-spacing:-.03em}
+.hz-copy .hand{color:var(--fade)}
+.tag{display:inline-block;justify-self:start;padding:2px 10px;background:var(--c);color:#000;rotate:-2deg;font:500 21px/1.3 var(--hand)}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+@media(max-width:980px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.hgrid{grid-template-columns:minmax(0,1fr)}.hz-top{grid-template-columns:minmax(0,1fr)}}
+.tcard{display:flex;flex-direction:column;gap:24px;padding:clamp(22px,2.6vw,30px);border-radius:12px;background:var(--c);color:#000}
+.pips{display:flex;gap:5px}.pips span{width:16px;height:16px;border-radius:50%;border:1.6px solid #000}.pips span.on{background:#000}
+.tcard ul{display:grid;gap:14px;flex:1}
+.tcard li{font-size:17px;line-height:1.45}.tcard li b{display:block;font-size:13px;font-weight:500;color:rgba(0,0,0,.55);margin-bottom:2px}
+.who{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:8px}
+.who b{display:block;font-size:14px}.who span{font-size:14px;color:rgba(0,0,0,.6)}
+.av{flex:none;width:55px;height:55px;border-radius:50%;background:#000;display:grid;place-items:center}
+.av svg{width:24px;height:24px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="roadmap" id="roadmap">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="big">Four Checkpoints</h2>
+      <p class="lead">Each objective moves through <em>first 90 days, mid-year and year-end</em>, with a check-in at month 9 against the measures that run all year.</p>
+      <a class="pill" href="#m3">Start at 3 months</a>
+    </div>
+  </div>
+  <nav class="bar" aria-label="Checkpoints"><div class="wrap" id="hbar"></div></nav>
+  <div class="wrap" id="horizons"></div>
+</section>
+
+<style>
+.discuss{background:#000;color:#fff;padding:clamp(72px,10vw,128px) 0 clamp(28px,3vw,40px)}
+.discuss .head{padding:clamp(56px,9vw,112px) 0 0}
+.discuss .pill{background:#fff;color:#000}.discuss .pill:hover,.discuss .pill:focus-visible{background:var(--y)}
+.agree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:1000px;margin:0 auto}
+.agree>div{border-radius:12px;padding:clamp(24px,3vw,36px);background:#161616}
+.agree h3{font:700 24px/1.1 var(--sans);letter-spacing:-.02em;margin-bottom:8px}
+.agree .count{display:block;margin-bottom:12px;color:var(--y)}
+.chk label{display:flex;gap:14px;align-items:flex-start;min-height:44px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:17px;cursor:pointer}
+.chk input{appearance:none;flex:none;width:24px;height:24px;margin:0;border-radius:6px;border:1.6px solid rgba(255,255,255,.6);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s}
+.chk input::after{content:"";width:6px;height:11px;border:solid #000;border-width:0 2.4px 2.4px 0;rotate:45deg;margin-top:-3px;scale:0;transition:scale .25s cubic-bezier(.34,1.56,.64,1)}
+.chk input:checked{background:var(--y);border-color:var(--y)}.chk input:checked::after{scale:1}
+.chk input:checked+span{color:rgba(255,255,255,.6);text-decoration:line-through;text-decoration-color:var(--y)}
+.sup li{display:flex;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:17px}
+.sup li::before{content:"";flex:none;width:12px;height:12px;margin-top:7px;border-radius:50%;background:var(--n-b)}
+@media(max-width:760px){.agree{grid-template-columns:minmax(0,1fr)}}
+.ny{position:relative;overflow:hidden;background:#000;color:#fff;min-height:clamp(440px,48vw,540px);display:grid;place-items:end center;text-align:center;padding:clamp(16px,2vw,24px) clamp(20px,4vw,48px) 0}
+.ny-copy{position:relative;z-index:2;display:grid;gap:16px;justify-items:center}
+.ny-copy .hand{color:var(--y);font-size:clamp(24px,2.6vw,32px)}
+.ny-copy .big{font:400 clamp(40px,6.2vw,84px)/1.25 "Pacifico",var(--hand);letter-spacing:0}
+
+.ny-tree{display:block;width:clamp(170px,19vw,280px);height:auto;overflow:visible;margin-top:clamp(20px,3vw,36px)}
+.ny-tree .wire{fill:none;stroke:rgba(255,214,120,.55);stroke-width:.8}
+.ny-tree .tier{filter:drop-shadow(0 3px 2.5px rgba(0,0,0,.55))}
+.ny-tree .br{fill:none;stroke:#7fdc98;stroke-width:.8;stroke-linecap:round;opacity:.35}
+.ny-tree .bauble{filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.45))}
+.ny-tree .bulb{fill:var(--c);filter:drop-shadow(0 0 3px var(--c));animation:twinkle 1.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+.ny-tree .star{transform-box:fill-box;transform-origin:center;animation:starPulse 2.4s ease-in-out infinite}
+@keyframes starPulse{0%,100%{scale:1;filter:drop-shadow(0 0 3px var(--y))}50%{scale:1.14;filter:drop-shadow(0 0 9px var(--y)) drop-shadow(0 0 20px rgba(255,208,22,.7))}}
+.ny-tree .halo{transform-box:fill-box;transform-origin:center;animation:haloPulse 2.4s ease-in-out infinite}
+@keyframes haloPulse{0%,100%{opacity:.35;scale:.8}50%{opacity:1;scale:1.3}}
+.ny-tree .rays{fill:none;stroke:#fff6c2;stroke-width:.9;stroke-linecap:round;transform-box:view-box;transform-origin:80px 17px;animation:raysSpin 14s linear infinite,raysPulse 2.4s ease-in-out infinite}
+@keyframes raysSpin{to{rotate:360deg}}
+@keyframes raysPulse{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+
+
+
+
+.snowy{position:relative;overflow:hidden;background:#000}
+.ny-snow{position:absolute;inset:0;z-index:3;pointer-events:none}
+.flake{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:fall var(--t) linear infinite,sway calc(var(--t) / 3) ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes fall{from{top:-3%}to{top:102%}}
+@keyframes sway{from{translate:-14px 0}to{translate:14px 0}}
+.ny-gifts{position:absolute;bottom:0;z-index:2;width:clamp(140px,22vw,240px);height:auto}
+.ny-gifts.l{left:clamp(10px,3vw,36px)}
+@media(max-width:640px){.ny-gifts{width:96px;z-index:1}}.ny-gifts.r{right:clamp(10px,3vw,36px);scale:-1 1}
+.ny-gifts.il,.ny-gifts.ir{width:clamp(110px,10.5vw,190px)}
+.ny-gifts.il{right:calc(50% + clamp(72px,6.4vw,118px))}
+.ny-gifts.ir{left:calc(50% + clamp(72px,6.4vw,118px));scale:-1 1}
+@media(max-width:640px){.ny-gifts.il,.ny-gifts.ir{display:none}}
+.ny-gifts{pointer-events:none}
+.gift{pointer-events:auto;cursor:pointer;outline:none;transition:translate .2s var(--ease)}
+.gift:hover{translate:0 -3px}
+.gift:focus-visible{filter:drop-shadow(0 0 4px var(--y))}
+.gift .lid{transform-box:fill-box;transform-origin:0 100%;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.gift.open .lid{transform:translate(-2px,-90%) rotate(-16deg)}
+.ny-fw{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+
+.foot{background:#000;color:rgba(255,255,255,.6);font-size:14px;border-top:1px solid rgba(255,255,255,.12)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px}
+</style>
+<div class="snowy"><div class="ny-snow" id="nySnow" aria-hidden="true"></div>
+<section class="discuss" id="discuss">
+  <div class="wrap">
+    <div class="agree">
+      <div class="chk"><h3>What I’d like us to agree</h3><span class="hand count" id="count" aria-live="polite">0 of 4 agreed</span>
+        <label><input type="checkbox" checked id="agree-1"><span>The three pillars and how we prioritise them</span></label>
+        <label><input type="checkbox" checked id="agree-2"><span>Measures and proposed targets for each objective</span></label>
+        <label><input type="checkbox" checked id="agree-3"><span>Which 1–2 team members I will mentor</span></label>
+        <label><input type="checkbox" checked id="agree-4"><span>How often we check in on progress</span></label>
+      </div>
+      <div><h3 style="margin-bottom:20px">Support I’m asking for</h3><ul class="sup">
+        <li>Visibility of AI Hub priorities and planning</li>
+        <li>Protected time for mentoring</li>
+        <li>Chances to present to senior stakeholders</li>
+        <li>Access to approved AI tools and time to experiment</li></ul></div>
+    </div>
+    <div class="head">
+      <h2 class="big">Thank You!</h2>
+      <p class="lead"><em>Heba, thank you for your support, your patience and your guidance. You’ve helped me grow, given me room to learn and trusted me with more each time. I won’t let that trust down.</em></p>
+      <a class="pill" href="#intro">Back to the objectives</a>
+    </div>
+  </div>
+</section>
+<div class="ny" id="newyear">
+  
+  <div class="ny-copy"><p class="hand">Welcome, 2027</p><h3 class="big">Happy New Year</h3><p class="lead"><em>Wishing you and the whole team a joyful holiday season and a year full of good design.</em></p><svg class="ny-tree" id="nyTree" viewBox="0 0 160 192" aria-hidden="true"></svg></div>
+  <svg class="ny-gifts l" id="giftsL" viewBox="0 0 240 132" role="group" aria-label="Gifts"></svg>
+  <svg class="ny-gifts r" id="giftsR" viewBox="0 0 240 132" role="group" aria-label="Gifts"></svg>
+  <svg class="ny-gifts il" id="giftsIL" viewBox="0 0 180 110" role="group" aria-label="Gifts"></svg>
+  <svg class="ny-gifts ir" id="giftsIR" viewBox="0 0 180 110" role="group" aria-label="Gifts"></svg>
+  <canvas class="ny-fw" id="nyFw" aria-hidden="true"></canvas>
+</div>
+<footer class="foot"><div class="wrap"><span>Amr El-Brolosy · Senior 2 UI/UX Designer, EY AI Hub</span><span>Objectives content, 16 December 2026</span></div></footer>
+</div>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const list = s => s.split('; ');
+
+/* ---------- content (from the objectives content document) ---------- */
+const PIL = [
+  { id: 'p1', name: 'Leadership Skills', short: 'Leadership', lead: 'Leading beyond my own deliverables: <em>shaping the plan</em>, keeping my manager ahead of the work and growing the next designers.', icon: '<path d="M6 21V4h11l-2 3.5L17 11H6"/>' },
+  { id: 'p2', name: 'Soft Skills', short: 'Soft skills', lead: 'Making sure good work is understood: <em>clear messages</em>, confident presentations and conversations that end in decisions.', icon: '<path d="M4 5h16v11H10l-6 4z"/><path d="M8 10h8"/>' },
+  { id: 'p3', name: 'Technical Skills', short: 'Technical', lead: 'Working smarter: <em>a repeatable three-step workflow</em>, a higher quality bar and AI used with intent.', icon: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>' }
+];
+
+const ILL12 = `<svg viewBox="0 0 360 240" role="img" aria-label="Me in the middle, keeping Heba, Directors and Partners updated above and supporting juniors below">
+<text class="hl" x="90" y="18" text-anchor="middle">Heba</text><text class="hl" x="180" y="18" text-anchor="middle">Directors</text><text class="hl" x="270" y="18" text-anchor="middle">Partners</text>
+<circle cx="90" cy="44" r="16" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="180" cy="44" r="16" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="270" cy="44" r="16" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.6"/>
+<line x1="164" y1="100" x2="102" y2="58"/><path d="M105 66L102 58L111 58"/>
+<line x1="180" y1="94" x2="180" y2="64"/><path d="M174 72L180 64L186 72"/>
+<line x1="196" y1="100" x2="258" y2="58"/><path d="M255 66L258 58L249 58"/>
+<circle cx="180" cy="120" r="24" fill="var(--c)"/><text x="180" y="125" text-anchor="middle" style="font:700 14px var(--sans)" fill="#000">Me</text>
+<line x1="168" y1="141" x2="140" y2="180"/><path d="M140 171L140 180L148.5 177"/>
+<line x1="192" y1="141" x2="220" y2="180"/><path d="M220 171L220 180L211.5 177"/>
+<circle cx="130" cy="196" r="14" fill="var(--c)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="230" cy="196" r="14" fill="var(--c)" stroke="var(--ink)" stroke-width="1.6"/>
+<text class="hl" x="180" y="236" text-anchor="middle">Juniors</text></svg>`;
+const ART = [
+{ id: 'a11', n: '1.4', p: 0, c: 'n-g', t: 'Improve strategic planning', cap: 'Optional and suggested for discussion', s: 'Strategic plan', hook: 'Move from delivering tasks to shaping direction.',
+  obj: 'Move from delivering tasks to shaping direction: plan ahead, connect each design decision to AI Hub priorities and make the plan visible to the team.',
+  inS: ['A quarterly design roadmap for my projects, prioritised by impact, effort and risk, and reviewed with Heba', 'A one-page design strategy shared with the team'],
+  outS: ['Setting AI Hub business strategy, budgets or headcount'],
+  out: [['Clear roadmap', 'A quarterly design roadmap linked to AI Hub priorities'], ['Value-first priorities', 'Work ranked by impact, effort and risk, not only by urgency'], ['Shared visibility', 'A plan the team and leads can see, question and rely on']],
+  plan: ['<b>Map the landscape.</b> List current projects, stakeholders and priorities, then draft a one-page design strategy.', '<b>Plan in quarters.</b> Run quarterly planning, review the roadmap with Heba and track delivery against it.', '<b>Review and reset.</b> Compare what was delivered with the plan, capture lessons and set next year’s direction.'],
+  m9: 'Roadmap reviewed with Heba at the start of the quarter (4 a year); time mostly on planned roadmap work.',
+  kpi: [['Roadmap reviews', 'Roadmap reviewed with Heba at the start of each quarter, then updated', '4 a year'], ['Planned vs reactive work', 'Share of my time on planned roadmap work, checked monthly', 'Mostly planned'], ['Design strategy one-pager', 'One-page strategy agreed with Heba and shared with the team', 'Within 90 days']],
+  ask: ['Visibility of AI Hub priorities and planning sessions', 'A 30-minute roadmap review each quarter'],
+  q: 'Which AI Hub priorities should my roadmap serve first?' },
+{ id: 'a14', n: '1.3', p: 0, c: 'n-b', t: 'Raising team quality (Design Critique)', s: 'Team quality', hook: 'Start and run a weekly design critique.',
+  obj: 'Start and run a weekly design critique, applying peer review methodology, so every designer gets structured and constructive feedback and our work stays consistent across AI Hub products.',
+  inS: ['Weekly or biweekly critiques for AI Hub designers, a critique format and checklist, and tracking attendance and actions'],
+  outS: ['One-to-one mentoring (covered in objective 1.2), performance reviews and final stakeholder approvals'],
+  out: [['Regular critique rhythm', 'A critique runs every week from January, with a clear format, agenda and design scope'], ['Shared quality standard', 'The team uses one simple checklist in critiques: usability, consistency and accessibility']],
+  plan: ['<b>Launch the critique.</b> Agree the format, agenda and checklist with Heba, then run the first weekly session in January.', '<b>Keep the rhythm.</b> Run a critique every week, track attendance and actions, and refine the checklist with the team.', '<b>Review and embed.</b> Review attendance and feedback applied across the year, and make the critique a team standard.'],
+  m9: 'A critique every week (12 per quarter); comments and issues from each session logged and turned into actions.',
+  kpi: [['Critique sessions held', 'Sessions counted in the team calendar', '12 per quarter'], ['Feedback applied', 'Feedback turned into actions, measured by the number of comments and issues collected from the team', 'Logged every session']],
+  ask: ['Following up every month to make sure this stays an ongoing task and avoid postponing or cancelling it'],
+  q: 'Let me know your constructive feedback about the design critique.' },
+{ id: 'a12', n: '1.1', p: 0, c: 'n-r', t: 'Manage up / down', s: 'Manage up / down', hook: 'Keep Heba, Directors and Partners updated before they have to ask.',
+  obj: 'Keep upper-level <mark>stakeholders</mark>, my <mark>manager</mark> Heba, <mark>Directors</mark> and <mark>Partners</mark>, updated before they have to ask: share progress, handle risks early and bring solutions, not only problems.',
+  ill: ILL12,
+  obj2: 'Manage down with <mark>juniors</mark>: understand their needs, answer their questions early and help them settle in and work with confidence.',
+  inS: ['A regular written update, 1:1 agendas, and early escalation of risks with options', 'Agreeing expectations on priorities, scope and timelines'],
+  outS: ['Submitting reports to senior management on Heba’s behalf, or making decisions that fall within her scope of authority, unless she has delegated this task to me, following an agreement with her and in accordance with her instructions'],
+  out: [['No sudden surprises', 'Risks, problems and blockers raised early, with their context and root cause, plus recommended solutions and actions'], ['Faster decisions', 'Every escalation comes with two or three clear options'], ['Aligned expectations', 'A shared view of priorities, scope and timelines']],
+  plan: ['<b>Agree the rhythm.</b> Agree the update format and cadence that work best for Heba, then start a short weekly note.', '<b>Own the 1:1.</b> Bring an agenda to every 1:1 covering progress, risks, decisions needed and my recommended option.', '<b>Check alignment.</b> Ask how useful the updates have been and refine the format for next year.'],
+  m9: 'Weekly update every week; options with every escalation; quarterly check on how informed Heba feels.',
+  kpi: [['Weekly update', 'Short written update on progress, risks and next steps', 'Every week'], ['Number of risks raised with options', 'Escalations that include options, solutions and a recommendation', 'All escalations'], ['Alignment check', 'Heba’s view on how informed she feels, asked in a 1:1', 'Each quarter']],
+  kpi2: [['Team follow-up', 'I’ll ask my colleagues for feedback continuously', 'Each quarter']],
+  ask: ['Agree the update format and cadence', 'Honest feedback on what is and is not useful'],
+  q: 'What would you like to hear from me, and how often?' },
+{ id: 'a13', n: '1.2', p: 0, c: 'n-y', t: 'Mentor 1–2 team members', s: 'Mentoring', hook: 'Grow the team’s capability by mentoring one or two designers.',
+  obj: 'Grow the team’s capability by mentoring one or two designers, with a clear growth plan, regular time together and visible progress.',
+  inS: ['One or two mentees agreed with Heba, each with a written growth plan and bi-weekly 1:1s', 'Pairing on live projects, design reviews and structured feedback'],
+  outS: ['Formal line management or performance ratings for mentees'],
+  out: [['Growth plans', 'Each mentee has written goals that we agreed together'], ['Regular time', 'Protected one-to-one sessions every two weeks'], ['Shared know-how', 'Skills and practices passed on through real project work']],
+  plan: ['<b>Set up.</b> Agree the mentees with Heba, set goals together and start bi-weekly sessions.', '<b>Learn by doing.</b> Pair on live projects, run design reviews and give structured feedback.', '<b>Show progress.</b> Review progress against each plan; mentees share what they have learned.'],
+  m9: 'One-to-one sessions every two weeks, kept on the calendar and logged; growth plans reviewed together.',
+  kpi: [['Mentees with a growth plan', 'Written goals agreed with each mentee and reviewed together', '1–2 mentees'], ['Sessions held', 'One-to-one sessions kept on the calendar and logged', 'Every 2 weeks'], ['Mentee feedback', 'Short feedback from each mentee on how useful the mentoring is', 'Mid-year and year-end']],
+  ask: ['Confirm which team members to mentor', 'Protected time for sessions'],
+  q: 'Who in the team would benefit most from mentoring this year?' },
+{ id: 'a21', n: '2.1', p: 1, c: 'n-p', t: 'Communication skills', s: 'Communication', hook: 'Make my message clear the first time.',
+  obj: 'Make my message clear the first time: structured, concise and tailored to the audience, from teammates to leadership.',
+  inS: ['Written updates and emails, meetings and workshops I run, and how I listen and give feedback', 'Communication with engineers, product owners, stakeholders and leadership'],
+  outS: ['Formal presentations, which are covered in objective 2.2'],
+  out: [['Structured presentation', 'Good communication means knowing what to say and how to say it: the context, the key points, an ask for sharing and an ask for updates'], ['Who I’m talking to, and how', 'Tone and presentation change depending on whether I’m presenting to teammates or leadership members'], ['Decisions in writing', 'Every key meeting ends with a short written summary, documented as MOM and action items to be done']],
+  prac: { t: 'Communication in practice', h: ['Moment', 'What I do', 'Habits'], rows: [
+    ['Written updates and emails', 'Start with the point, then the context, then the ask; short paragraphs and clear subject lines', 'Context, point, ask structure; one topic per message; a clear owner and deadline for each ask'],
+    ['Meetings that decide', 'Share an agenda in advance, keep to time, send decisions and owners within a day', 'Agenda shared beforehand; decisions and owners captured live; summary sent within 24 hours'],
+    ['Listening and feedback', 'Listen first, ask clarifying questions, give feedback that is specific and kind', 'Repeat back what I heard; ask before assuming; specific, actionable feedback']] },
+  plan: ['<b>Adopt one structure.</b> Use context, point, ask for updates and emails, and ask peers how it reads.', '<b>Facilitate.</b> Run design reviews and workshops; send decisions within 24 hours.', '<b>Measure the change.</b> Collect feedback from peers and stakeholders on clarity.'],
+  m9: 'Decisions and owners sent within 24 hours of key meetings; fewer clarification rounds before work starts.',
+  kpi: [['Meeting summaries (MOM)', 'Decisions and owners sent after key meetings, with documented action items', 'Within 24 hours'], ['Clarification rounds', 'Follow-up questions needed before work can start', 'Fewer over time'], ['Stakeholder feedback', 'Short feedback on clarity from peers and stakeholders', '4 times a year']],
+  ask: ['Feedback after key meetings', 'Chances to lead stakeholder sessions'],
+  q: 'Where does my communication land best today, and where could it be sharper?' },
+{ id: 'a22', n: '2.2', p: 1, c: 'n-p', t: 'Presentation skills', s: 'Presentation', hook: 'Present design work as a story with a clear point.',
+  obj: 'Present design work as a story with a clear point, so stakeholders understand the problem, the decision and what happens next.',
+  inS: ['Design reviews, stakeholder and leadership presentations, team showcases and internal talks', 'A reusable story structure and deck template'],
+  outS: ['Client pitches and proposals, unless I am asked to present in them'],
+  out: [['Story first', 'Problem, insight, solution and next steps in every deck'], ['Confident delivery', 'Well-trained, confident, sticking to the time and ready for questions']],
+  plan: ['<b>Build the toolkit.</b> Create a reusable story structure and deck template; rehearse key presentations.', '<b>Present more often.</b> Present at team showcases and to senior stakeholders; review recordings to improve.', '<b>Lead a session.</b> Run an internal talk or knowledge-sharing session on design and AI.'],
+  m9: 'One senior presentation this quarter (1 per quarter), with quick audience feedback after each.',
+  kpi: [['Senior presentations', 'Design work presented to senior stakeholders', '1 per quarter'], ['Audience feedback', 'Two or three quick questions after each major presentation', 'After each one'], ['Knowledge session', 'An internal talk or workshop that I lead', 'At least 1 per month (3 per quarter)']],
+  ask: ['Opportunities to present to leadership', 'Feedback on delivery after presentations'],
+  q: 'Which upcoming forums could I present in?' },
+{ id: 'a31', n: '3.1', p: 2, c: 'n-b', t: 'A well-structured workflow', s: 'Workflow', hook: 'Run every project through three core steps.',
+  obj: 'Run every project through three core steps, so the work starts from accurate information, follows a clear plan and ends in results that are ready to use.',
+  inS: ['All my design projects, from first request to final handoff', 'Three templates (discovery brief, delivery plan, delivery checklist) that the team can reuse'],
+  outS: ['Changing the AI Hub’s overall delivery process or project governance'],
+  out: [['Repeatable', 'Every project is well structured and repeatable through the three main steps (Discovery, Planning, and Implementation with Delivery), until stakeholders fully trust the time, effort and result'], ['Fewer reworks', 'Collecting accurate inputs means fewer reworks and fewer late surprises'], ['Transparent', 'Each step is documented, saved and can be shared with stakeholders at any time, so they can see where the project or task is and why']],
+  prac: { t: 'The three core steps', h: ['Step', 'Key question', 'What I do', 'Output'], note: 'What I learn in delivery feeds back into the next project’s discovery.', rows: [
+    ['1. Discovery and understanding', 'Why do we need to do this?', 'Clarify the problem, users and business goal; gather requirements from the right owners; verify data and sources for accuracy; log assumptions and open questions', 'Discovery brief with a clear problem statement; confirmed constraints and success criteria'],
+    ['2. Planning', 'What do I intend to do?', 'Define what is in and out of scope; choose the approach and tools, including AI; set milestones and review points; agree the plan with stakeholders', 'Delivery plan with timeline and owners; agreed list of deliverables'],
+    ['3. Implementation and delivery', 'How do I produce and hand over the results?', 'Write structured prompts with context and examples; design, iterate and review against the brief; quality-check before handoff; share results and lessons learned', 'Final deliverables and handoff notes; reusable prompts and templates']] },
+  plan: ['<b>Document the workflow.</b> Write the three steps down with templates for the discovery brief, delivery plan and delivery checklist.', '<b>Apply it everywhere.</b> Use it on every project and refine it with what I learn.', '<b>Make it a team standard.</b> Share the workflow and templates with the team.'],
+  m9: 'Every new project starts from a written, verified discovery brief; rework from missing inputs lower than today.',
+  kpi: [['Projects with a discovery brief', 'New projects that start from a written, verified brief', 'Every new project'], ['Rework after review', 'Rounds of changes caused by missing or wrong inputs, which can be counted', 'Lower than today'], ['Templates shared', 'Brief, plan and delivery checklist available to the team', 'Minimum 3 templates']],
+  ask: ['A live project to pilot the workflow on', 'Space to share it with the team'],
+  q: 'Which project should be the pilot for this workflow?' },
+{ id: 'a32', n: '3.2', p: 2, c: 'n-g', t: 'Enhance deliverable quality', s: 'Quality', hook: 'Raise the bar on everything I hand over.',
+  obj: 'Raise the bar on everything I hand over: consistent with the design system, accessible and checked before it leaves my desk.',
+  inS: ['Every design deliverable I produce, including screens, prototypes, specs and documentation', 'Design-system consistency, WCAG 2.1 AA accessibility checks and engineering handoff'],
+  outS: ['Code quality and QA testing owned by engineering'],
+  out: [['System-consistent', 'Design-system components and tokens, every time'], ['Accessible by default', 'WCAG 2.1 AA checks built into the work'], ['Clean handoff', 'Specs, states and edge cases documented for engineering']],
+  prac: { t: 'My quality checklist', h: ['Checkpoint', 'Focus', 'Checklist'], rows: [
+    ['Before design', 'Start from the right inputs', 'Brief confirmed with the owner; design-system components identified; content and data verified; good analysis documents for UI/UX issues and how to solve them'],
+    ['While designing', 'Build it right', 'Spacing, type and tokens consistent; contrast and keyboard checks; empty, error and loading states designed'],
+    ['Before handoff', 'Hand over with confidence', 'Peer review done; specs and annotations complete; prototype tested end to end; code package or HTML delivered and presented to the stakeholders']] },
+  plan: ['<b>Set the bar.</b> Create a personal QA checklist and agree quality criteria with Heba.', '<b>Add peer review.</b> Add peer reviews before key handoffs and track the issues raised.', '<b>Measure quality.</b> Review first-time approval and handoff issues across projects.'],
+  m9: 'First-time approval rising each quarter; contrast, keyboard and states checked on every deliverable.',
+  kpi: [['First-time approval', 'Deliverables approved without a major revision round', 'Rising each quarter'], ['Handoff issues', 'Questions or defects raised by engineering after handoff', 'Fewer per project'], ['Accessibility checks', 'Contrast, keyboard and states checked on each deliverable', 'Every deliverable']],
+  ask: ['Agree what high quality means for our team', 'Peer reviewers for key deliverables'],
+  q: 'Which recent deliverable would you hold up as our quality bar?' },
+{ id: 'a33', n: '3.3', p: 2, c: 'n-s', t: 'Efficient AI usage', s: 'AI usage', hook: 'Use AI as a daily design partner.',
+  obj: 'Use AI as a daily design partner, with structured prompts, reusable templates and human review, to do better work in less time.',
+  inS: ['Research, design exploration, prototyping, documentation and handoff tasks in my own work', 'A tested prompt library shared with the team'],
+  outS: ['Tools that are not approved, and client or confidential data outside EY’s data rules'],
+  out: [['Prompt library', 'Tested prompt templates for recurring design tasks'], ['Faster cycles', 'Less time on first drafts, more on thinking and quality'], ['Responsible use', 'Approved tools, protected data and every output reviewed']],
+  prac: { t: 'Where AI helps most', h: ['Area', 'Purpose', 'Use cases'], rows: [
+    ['Discovery and research', 'Summarise sources, synthesise notes and draft research questions faster', 'Summarise documents and requirements; cluster research notes into themes; draft interview and survey questions'],
+    ['Exploration and prototyping', 'Explore more options early and reach a testable prototype sooner', 'Generate layout and content variations; draft UX copy and microcopy; build quick interactive prototypes'],
+    ['Documentation and handoff', 'Turn finished work into clear documentation and summaries', 'Write specs and component documentation; check consistency and accessibility; draft presentations and summaries']] },
+  plan: ['<b>Build the library.</b> Create prompt templates for my most frequent tasks and start tracking time spent.', '<b>Measure and refine.</b> Compare time and quality with and without AI; refine the templates.', '<b>Share with the team.</b> Run a session and hand over the prompt library to the team.'],
+  m9: 'Time on first drafts tracked and reduced against my starting point; library growing towards 10+ tested templates.',
+  kpi: [['Prompt templates', 'Tested, documented templates for recurring tasks', '10+ templates'], ['Time on first drafts', 'Time logged for first drafts, compared with my starting point', 'Tracked and reduced'], ['Team sharing', 'A session where I share the library and lessons learned', '1 by year-end']],
+  ask: ['Access to approved AI tools', 'Time to experiment and share learning'],
+  q: 'Which AI tools and data rules should I follow for client work?' }
+];
+ART.sort((x, y) => x.n.localeCompare(y.n));
+
+/* ---------- objective illustrations (same line style as 1.1) ---------- */
+const SK = 'stroke="var(--ink)" stroke-width="1.6"';
+const illSvg = (id, label, body) => `<svg viewBox="0 0 360 240" role="img" aria-label="${label}"><defs><marker id="ah-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L8 5L1 9"/></marker></defs>${body.replaceAll('AH', `marker-end="url(#ah-${id})"`)}</svg>`;
+const SANS = 'style="font:700 13px var(--sans)"';
+const tick = (x, y, t) => `<rect x="${x}" y="${y - 13}" width="16" height="16" rx="3" fill="var(--c)" ${SK}/><path d="M${x + 4} ${y - 5}l3.5 3.5 5.5-7"/><text class="hl" x="${x + 24}" y="${y + 1}">${t}</text>`;
+const ILL = {
+a11: illSvg('a11', 'A quarterly roadmap from Q1 to Q4, with work ranked by impact, effort and risk', `
+<text class="hl" x="75" y="22" text-anchor="middle">Q1</text><text class="hl" x="155" y="22" text-anchor="middle">Q2</text><text class="hl" x="235" y="22" text-anchor="middle">Q3</text><text class="hl" x="315" y="22" text-anchor="middle">Q4</text>
+<line x1="115" y1="34" x2="115" y2="166" stroke-dasharray="3 5"/><line x1="195" y1="34" x2="195" y2="166" stroke-dasharray="3 5"/><line x1="275" y1="34" x2="275" y2="166" stroke-dasharray="3 5"/>
+<rect x="36" y="48" width="124" height="24" rx="12" fill="var(--c)" ${SK}/><text x="98" y="65" text-anchor="middle" ${SANS} fill="#000">Strategy</text>
+<rect x="120" y="88" width="150" height="24" rx="12" fill="var(--soft)" ${SK}/><text x="195" y="105" text-anchor="middle" ${SANS} fill="var(--ink)">Roadmap</text>
+<rect x="210" y="128" width="116" height="24" rx="12" fill="var(--c)" ${SK}/><text x="268" y="145" text-anchor="middle" ${SANS} fill="#000">Review</text>
+<line x1="36" y1="186" x2="330" y2="186" AH/>
+<text class="hl" x="180" y="222" text-anchor="middle">Ranked by impact, effort and risk</text>`),
+a13: illSvg('a13', 'Me mentoring two team members every two weeks, each with a growth plan', `
+<circle cx="80" cy="120" r="26" fill="var(--c)"/><text x="80" y="125" text-anchor="middle" style="font:700 14px var(--sans)" fill="#000">Me</text>
+<line x1="106" y1="110" x2="228" y2="76" AH/><line x1="106" y1="130" x2="228" y2="164" AH/>
+<text class="hl" x="170" y="126" text-anchor="middle">every 2 weeks</text>
+<circle cx="250" cy="70" r="16" fill="var(--c)" ${SK}/><circle cx="250" cy="170" r="16" fill="var(--c)" ${SK}/>
+<text class="hl" x="250" y="40" text-anchor="middle">Mentee</text><text class="hl" x="250" y="212" text-anchor="middle">Mentee</text>
+<path d="M280 86H292V74H304V62H316V46" AH/><path d="M280 186H292V174H304V162H316V146" AH/>
+<text class="hl" x="306" y="124" text-anchor="middle">Growth plans</text>`),
+a14: illSvg('a14', 'Designers reviewing one design together every week against a usability, consistency and accessibility checklist', `
+<text class="hl" x="180" y="24" text-anchor="middle">Every week</text>
+<rect x="128" y="40" width="104" height="76" rx="6" fill="var(--soft)" ${SK}/><line x1="128" y1="56" x2="232" y2="56"/><rect x="140" y="66" width="80" height="24" rx="3" fill="var(--c)"/><line x1="140" y1="102" x2="200" y2="102"/>
+<circle cx="52" cy="78" r="16" fill="var(--c)" ${SK}/><circle cx="308" cy="78" r="16" fill="var(--c)" ${SK}/><circle cx="150" cy="180" r="16" fill="var(--c)" ${SK}/>
+<line x1="70" y1="78" x2="122" y2="78" AH/><line x1="290" y1="78" x2="238" y2="78" AH/><line x1="150" y1="162" x2="160" y2="122" AH/>
+<text class="hl" x="150" y="222" text-anchor="middle">Designers</text>
+${tick(220, 152, 'Usability')}${tick(220, 180, 'Consistency')}${tick(220, 208, 'Accessibility')}`),
+a21: illSvg('a21', 'My message structured as context, point and ask, tailored for teammates and leadership', `
+<circle cx="44" cy="120" r="24" fill="var(--c)"/><text x="44" y="125" text-anchor="middle" style="font:700 14px var(--sans)" fill="#000">Me</text>
+<line x1="70" y1="120" x2="104" y2="120" AH/>
+<text class="hl" x="165" y="56" text-anchor="middle">One structure</text>
+<rect x="110" y="70" width="110" height="30" rx="6" fill="var(--soft)" ${SK}/><rect x="110" y="105" width="110" height="30" rx="6" fill="var(--soft)" ${SK}/><rect x="110" y="140" width="110" height="30" rx="6" fill="var(--c)" ${SK}/>
+<text class="hl" x="165" y="91" text-anchor="middle">Context</text><text class="hl" x="165" y="126" text-anchor="middle">Point</text><text x="165" y="160" text-anchor="middle" style="font:500 19px var(--hand)" fill="#000">Ask</text>
+<line x1="224" y1="100" x2="278" y2="76" AH/><line x1="224" y1="140" x2="278" y2="164" AH/>
+<circle cx="300" cy="68" r="16" fill="var(--c)" ${SK}/><circle cx="300" cy="172" r="16" fill="var(--c)" ${SK}/>
+<text class="hl" x="300" y="38" text-anchor="middle">Leadership</text><text class="hl" x="300" y="214" text-anchor="middle">Teammates</text>`),
+a22: illSvg('a22', 'Me presenting a slide that tells a story from problem to insight, solution and next steps', `
+<rect x="118" y="24" width="222" height="136" rx="6" fill="var(--soft)" ${SK}/>
+<line x1="190" y1="160" x2="172" y2="214"/><line x1="268" y1="160" x2="286" y2="214"/>
+<path d="M150 130L198 110L246 90L294 70"/>
+<circle cx="150" cy="130" r="6" fill="var(--c)" ${SK}/><circle cx="198" cy="110" r="6" fill="var(--c)" ${SK}/><circle cx="246" cy="90" r="6" fill="var(--c)" ${SK}/><circle cx="294" cy="70" r="6" fill="var(--c)" ${SK}/>
+<text class="hl" x="150" y="114" text-anchor="middle">Problem</text><text class="hl" x="198" y="94" text-anchor="middle">Insight</text><text class="hl" x="246" y="74" text-anchor="middle">Solution</text><text class="hl" x="294" y="54" text-anchor="middle">Next steps</text>
+<circle cx="56" cy="140" r="24" fill="var(--c)"/><text x="56" y="145" text-anchor="middle" style="font:700 14px var(--sans)" fill="#000">Me</text>
+<line x1="80" y1="134" x2="138" y2="131"/>
+<text class="hl" x="56" y="196" text-anchor="middle">Story first</text>`),
+a31: illSvg('a31', 'Three steps, discovery, planning and delivery, with lessons feeding back into the next discovery', `
+<text class="hl" x="60" y="52" text-anchor="middle">Why?</text><text class="hl" x="180" y="52" text-anchor="middle">What?</text><text class="hl" x="300" y="52" text-anchor="middle">How?</text>
+<circle cx="60" cy="96" r="30" fill="var(--c)" ${SK}/><circle cx="180" cy="96" r="30" fill="var(--c)" ${SK}/><circle cx="300" cy="96" r="30" fill="var(--c)" ${SK}/>
+<text x="60" y="104" text-anchor="middle" style="font:700 22px var(--sans)" fill="#000">1</text><text x="180" y="104" text-anchor="middle" style="font:700 22px var(--sans)" fill="#000">2</text><text x="300" y="104" text-anchor="middle" style="font:700 22px var(--sans)" fill="#000">3</text>
+<line x1="94" y1="96" x2="144" y2="96" AH/><line x1="214" y1="96" x2="264" y2="96" AH/>
+<text class="hl" x="60" y="152" text-anchor="middle">Discovery</text><text class="hl" x="180" y="152" text-anchor="middle">Planning</text><text class="hl" x="300" y="152" text-anchor="middle">Delivery</text>
+<path d="M300 168Q180 236 60 168" AH/>
+<text class="hl" x="180" y="230" text-anchor="middle">Lessons feed the next discovery</text>`),
+a32: illSvg('a32', 'A design screen checked for design-system consistency, WCAG 2.1 AA and a clean handoff', `
+<rect x="24" y="36" width="168" height="140" rx="8" fill="var(--soft)" ${SK}/><line x1="24" y1="58" x2="192" y2="58"/>
+<circle cx="38" cy="47" r="3" fill="var(--ink)"/><circle cx="48" cy="47" r="3" fill="var(--ink)"/><circle cx="58" cy="47" r="3" fill="var(--ink)"/>
+<rect x="40" y="72" width="136" height="42" rx="4" fill="var(--c)"/><line x1="40" y1="130" x2="160" y2="130"/><line x1="40" y1="144" x2="130" y2="144"/><rect x="40" y="154" width="60" height="12" rx="6" fill="var(--ink)"/>
+${tick(212, 80, 'Design system')}${tick(212, 122, 'WCAG 2.1 AA')}${tick(212, 164, 'Clean handoff')}
+<text class="hl" x="180" y="218" text-anchor="middle">Checked before it leaves my desk</text>`),
+a33: illSvg('a33', 'Me working with AI through structured prompts and human review, building a shared prompt library', `
+<circle cx="60" cy="120" r="26" fill="var(--c)"/><text x="60" y="125" text-anchor="middle" style="font:700 14px var(--sans)" fill="#000">Me</text>
+<rect x="196" y="88" width="64" height="64" rx="14" fill="var(--soft)" ${SK}/><text x="228" y="126" text-anchor="middle" style="font:700 18px var(--sans)" fill="var(--ink)">AI</text>
+<path d="M80 102Q138 44 194 100" AH/><path d="M196 140Q138 198 82 140" AH/>
+<text class="hl" x="138" y="56" text-anchor="middle">Structured prompt</text><text class="hl" x="138" y="200" text-anchor="middle">Human review</text>
+<line x1="262" y1="120" x2="282" y2="120" AH/>
+<rect x="298" y="78" width="44" height="56" rx="4" fill="var(--soft)" ${SK}/><rect x="292" y="84" width="44" height="56" rx="4" fill="var(--soft)" ${SK}/><rect x="286" y="90" width="44" height="56" rx="4" fill="var(--c)" ${SK}/>
+<line x1="294" y1="104" x2="322" y2="104" stroke="#000"/><line x1="294" y1="116" x2="316" y2="116" stroke="#000"/><line x1="294" y1="128" x2="320" y2="128" stroke="#000"/>
+<text class="hl" x="306" y="172" text-anchor="middle">Prompt library</text>`)
+};
+ART.forEach(a => { a.ill ||= ILL[a.id]; });
+
+/* ---------- goals board ---------- */
+const POS = [[33.5, 62, .15, -.15], [16, 0, 0, 0], [0, 40, -.1, .3], [59, 9, -.3, .1], [74, 21, .6, -.2], [55, 52, 0, 0], [34, 27, -.5, -.1], [9, 66, .6, -.2], [76, 63, -.2, .35]];
+const ORDER = ['a14', 'a11', 'a31', 'a22', 'a12', 'a32', 'a13', 'a21', 'a33'];
+const canvas = document.getElementById('canvas');
+canvas.innerHTML = ORDER.map((id, i) => { const a = ART.find(x => x.id === id), [x, y, f, t] = POS[i];
+  return `<a class="note" href="#${a.id}" data-f="${f}" data-t="${t}" style="left:${x}%;top:${y}%"><div class="card" style="--c:var(--${a.c})"><b>${a.t}</b><span>${a.hook}</span><small>${a.n} · ${PIL[a.p].short}</small></div></a>`; }).join('');
+
+/* ---------- objectives ---------- */
+const cell = s => { const parts = list(s); return parts.length > 1 ? `<ul>${parts.map(p => `<li>${p}</li>`).join('')}</ul>` : s; };
+const prac = p => `<div class="prac"><h4>${p.t}</h4><div class="grid">${p.rows.map(r => `<div class="pc rise"><h5>${r[0]}</h5><dl>${r.slice(1).map((v, k) => `<div style="margin-top:${k ? 12 : 0}px"><dt>${p.h[k + 1]}</dt><dd>${cell(v)}</dd></div>`).join('')}</dl></div>`).join('')}</div>${p.note ? `<p class="hand">${p.note}</p>` : ''}</div>`;
+const article = a => `<article class="art" id="${a.id}" style="--c:var(--${a.c})">
+<div class="art-head"><div><span class="art-n">Objective ${a.n}</span><h3>${a.t.replace(/ (\([^)]*\))$/, ' <span class="art-sub">$1</span>')}${a.cap ? `<span class="hand art-cap">(${a.cap})</span>` : ''}</h3>${a.ill ? `<div class="art-ill">${a.ill}</div>` : ''}</div><div class="art-obj"><p class="lead">${a.obj}</p>${a.obj2 ? `<p class="lead">${a.obj2}</p>` : ''}</div></div>
+<span class="hand label">What success looks like</span>
+<div class="outs" data-par>${a.out.map(([h, t], k) => `<div class="card" data-f="${[.12, -.1, .2][k]}" data-t="${[-.08, .14, -.12][k]}"><b>${h}</b><span>${t}</span></div>`).join('')}</div>
+<div class="cols">
+<div class="box rise"><h4>Scope</h4><ul class="dots">${a.inS.map(s => `<li><b>In scope:</b> ${s}</li>`).join('')}</ul><ul class="dots x">${a.outS.map(s => `<li><b>Out of scope:</b> ${s}</li>`).join('')}</ul></div>
+<div class="box rise"><h4>How we’ll measure it</h4>${a.kpi.map(([m, h, t]) => `<div class="kpi"><b>${m}</b><p>${h}</p><span>${t}</span></div>`).join('')}${a.kpi2 ? `<hr class="kpi-sep">${a.kpi2.map(([m, h, t]) => `<div class="kpi"><b>${m}</b><p>${h}</p><span>${t}</span></div>`).join('')}` : ''}</div>
+</div>
+${a.prac ? prac(a.prac) : ''}
+<div class="foot2">
+<div class="box rise"><h4>Support I need</h4><ul class="dots">${a.ask.map(s => `<li>${s}</li>`).join('')}</ul></div>
+<div class="ask rise"><span class="hand">Question for Heba</span><p class="q">${a.q}</p><a href="#m3">See its milestones in the roadmap</a></div>
+</div></article>`;
+document.getElementById('pillars').innerHTML = PIL.map((p, i) => { const arts = ART.filter(a => a.p === i);
+  return `<section class="pillar" id="${p.id}"><div class="wrap"><div class="head"><p class="hand">Pillar ${i + 1} · ${arts.length} objectives</p><h2 class="big">${p.name}</h2><p class="lead">${p.lead}</p></div>${arts.map(article).join('')}</div></section>`; }).join('');
+document.getElementById('abar').innerHTML = ART.map(a => `<a href="#${a.id}" data-s="${a.id}" style="--c:var(--${a.c})"><i></i>${a.n} ${a.s}</a>`).join('');
+
+/* ---------- roadmap ---------- */
+const HZ = [
+  { id: 'm3', n: 3, c: 'n-y', tag: 'First 90 days', title: 'Set the foundations', hand: 'Agree it, write it down, start the habits.', k: a => a.plan[0] },
+  { id: 'm6', n: 6, c: 'n-g', tag: 'By mid-year', title: 'Build the rhythm', hand: 'The habits run every week and get tested on live work.', k: a => a.plan[1] },
+  { id: 'm9', n: 9, c: 'n-p', tag: 'Month 9 check-in', title: 'On track against the measures', hand: 'Checked against the targets that run all year.', k: a => a.m9 },
+  { id: 'm12', n: 12, c: 'n-b', tag: 'By year-end', title: 'Review and hand over', hand: 'Show the results and pass on what works.', k: a => a.plan[2] }
+];
+document.getElementById('hbar').innerHTML = HZ.map(h => `<a href="#${h.id}" data-s="${h.id}" style="--c:var(--${h.c})"><i></i>${h.n} months</a>`).join('');
+document.getElementById('horizons').innerHTML = HZ.map((h, hi) => `<section class="hz" id="${h.id}" style="--c:var(--${h.c})">
+<div class="hz-top"><p class="hz-num" aria-label="${h.n} months">${h.n}<sup>months</sup></p><div class="hz-copy"><span class="tag">${h.tag}</span><h3>${h.title}</h3><p class="hand">${h.hand}</p></div></div>
+<div class="hgrid">${PIL.map((p, pi) => `<article class="tcard rise">
+<div class="pips" aria-label="Checkpoint ${hi + 1} of 4">${[0, 1, 2, 3].map(k => `<span class="${k <= hi ? 'on' : ''}"></span>`).join('')}</div>
+<ul>${ART.filter(a => a.p === pi).map(a => `<li><b>${a.n} ${a.s}</b>${h.k(a)}</li>`).join('')}</ul>
+<div class="who"><div><b>${p.short}</b><span>Objectives ${pi + 1}.1 – ${pi + 1}.${ART.filter(a => a.p === pi).length}</span></div><div class="av"><svg viewBox="0 0 24 24" aria-hidden="true">${p.icon}</svg></div></div>
+</article>`).join('')}</div></section>`).join('');
+
+/* ---------- reveal: fade up 100px over 1s once the top passes 90% of the viewport ---------- */
+const revealObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  revealObs.unobserve(e.target);
+}), { rootMargin: '0px 0px -10% 0px' });
+document.querySelectorAll('.rise, #sideNote').forEach(el => reduce ? el.classList.add('in') : revealObs.observe(el));
+
+/* ---------- smooth anchor scroll (distance-based duration, ease in-out cubic) ---------- */
+const ease = t => t < .5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
+let anim = 0;
+function smoothTo(el) {
+  const navH = document.querySelector('.nav').offsetHeight;
+  const bar = el.closest('#horizons, #pillars') && !el.classList.contains('pillar') ? (el.closest('#horizons') ? document.querySelector('#roadmap .bar') : document.querySelector('#objectives .bar')) : null;
+  const start = scrollY, target = el.getBoundingClientRect().top + scrollY - navH - (bar ? bar.offsetHeight : 0) + 1;
+  if (reduce) { scrollTo(0, target); return; }
+  const dur = clamp(Math.abs(target - start) * .5, 500, 3000);
+  const id = ++anim; let t0 = null;
+  const step = now => {
+    if (id !== anim) return;
+    t0 ??= now;
+    const p = Math.min((now - t0) / dur, 1);
+    scrollTo(0, start + (target - start) * ease(p));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { anim++; }, { passive: true }));
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const el = document.getElementById(a.getAttribute('href').slice(1));
+  if (!el) return;
+  e.preventDefault();
+  smoothTo(el);
+});
+
+/* ---------- active states ---------- */
+const navLinks = [...document.querySelectorAll('.links a')];
+const chips = [...document.querySelectorAll('.bar a')];
+const setChip = id => chips.forEach(l => {
+  if (l.closest('.wrap') !== document.querySelector(`.bar a[data-s="${id}"]`)?.closest('.wrap')) return;
+  const on = l.dataset.s === id;
+  l.toggleAttribute('aria-current', on);
+  if (on) { const w = l.parentElement; w.scrollTo({ left: l.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' }); }
+});
+const navObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  navLinks.forEach(l => l.toggleAttribute('aria-current', l.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-40% 0px -55% 0px' });
+['intro', 'scope', 'p1', 'p2', 'p3', 'roadmap', 'discuss'].forEach(id => navObs.observe(document.getElementById(id)));
+const chipObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setChip(e.target.id); }), { rootMargin: '-40% 0px -55% 0px' });
+[...ART.map(a => a.id), ...HZ.map(h => h.id)].forEach(id => chipObs.observe(document.getElementById(id)));
+
+/* ---------- agreement checklist ---------- */
+const boxes = [...document.querySelectorAll('.chk input')];
+const count = document.getElementById('count');
+const KEY = 'objectives-agreed-2';
+try { const raw = localStorage.getItem(KEY); if (raw) { const saved = JSON.parse(raw); boxes.forEach(b => { b.checked = saved.includes(b.id); }); } } catch (err) {}
+const tally = () => {
+  const n = boxes.filter(b => b.checked).length;
+  count.textContent = n === boxes.length ? 'All 4 agreed' : `${n} of 4 agreed`;
+  try { localStorage.setItem(KEY, JSON.stringify(boxes.filter(b => b.checked).map(b => b.id))); } catch (err) {}
+};
+boxes.forEach(b => b.addEventListener('change', tally));
+tally();
+
+/* ---------- scroll-linked parallax on sticky notes, smoothed ---------- */
+const groups = [...document.querySelectorAll('[data-par]')].map(g => ({ g, items: [...g.querySelectorAll('[data-f]')].map(el => ({ el, f: +el.dataset.f, t: +el.dataset.t, cur: null })) }));
+let ticking = false;
+function frame() {
+  ticking = false;
+  const vh = innerHeight, k = innerWidth < 760 ? .45 : 1;
+  let moving = false;
+  groups.forEach(({ g, items }) => {
+    const r = g.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) return;
+    const p = clamp((vh - r.top) / (vh + r.height), 0, 1);
+    items.forEach(n => {
+      const target = (n.f + (n.t - n.f) * p) * n.el.offsetHeight * k;
+      n.cur = n.cur === null || reduce ? target : n.cur + (target - n.cur) * .1;
+      if (Math.abs(target - n.cur) > .3) moving = true; else n.cur = target;
+      n.el.style.transform = `translate3d(0,${n.cur.toFixed(2)}px,0)`;
+    });
+  });
+  if (moving) req();
+}
+const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+addEventListener('scroll', req, { passive: true });
+addEventListener('resize', req, { passive: true });
+
+/* ---------- New Year card: ornaments, gifts, snow ---------- */
+const LC = ['var(--y)', 'var(--n-r)', 'var(--n-b)', 'var(--n-p)', '#fff'];
+const STR = [[67, 38, 82, 52, 95, 44, 4], [57, 66, 80, 86, 106, 74, 6], [46, 96, 80, 120, 114, 104, 7], [36, 130, 80, 156, 124, 138, 8]];
+let li = 0;
+const lights = STR.map(([x0, y0, cx, cy, x1, y1, n]) => `<path class="wire" d="M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}"/>` + Array.from({ length: n }, (_, i) => { const t = (i + .5) / n, u = 1 - t, x = u * u * x0 + 2 * u * t * cx + t * t * x1, y = u * u * y0 + 2 * u * t * cy + t * t * y1, c = LC[li % LC.length]; li++; return `<circle class="bulb" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" style="--c:${c};--d:${-((li * .37) % 1.6).toFixed(2)}s"/>`; }).join('')).join('');
+const tierPath = (top, base, w, n) => { let d = `M80 ${top}Q${80 + w * .3} ${top + (base - top) * .55} ${80 + w} ${base}`; const st = 2 * w / n; for (let i = 0; i < n; i++) { const x0 = 80 + w - i * st, x1 = x0 - st; d += `Q${((x0 + x1) / 2).toFixed(1)} ${base + 6} ${x1.toFixed(1)} ${i === n - 1 ? base : base - 2}`; } return d + `Q${80 - w * .3} ${top + (base - top) * .55} 80 ${top}Z`; };
+const tiers = [[70, 160, 60, 7], [46, 124, 48, 6], [26, 92, 36, 5], [10, 62, 24, 4]].map(([t, b, w, n]) => { const d = tierPath(t, b, w, n); const br = [1, 2, 3].map(j => { const y = t + (b - t) * j / 4, hw = w * j / 4 * .75; return `<path class="br" d="M80 ${y - 5}Q${80 + hw * .5} ${y - 3} ${80 + hw} ${y + 3}M80 ${y - 5}Q${80 - hw * .5} ${y - 3} ${80 - hw} ${y + 3}"/>`; }).join(''); return `<g class="tier"><path d="${d}" fill="url(#nyGreen)"/><path d="${d}" fill="url(#nyShade)"/>${br}</g>`; }).join('');
+const BC = { r: ['#ffb3ad', '#ff4a3d', '#7a0f0b'], g: ['#fff1b8', '#f2c230', '#8a5d05'], b: ['#cfe8ff', '#3f8fe8', '#0d2f6e'], s: ['#ffffff', '#c9ced6', '#4b5260'] };
+const defs = `<defs><linearGradient id="nyGreen" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#46ad5f"/><stop offset=".4" stop-color="#2c8346"/><stop offset=".75" stop-color="#1b5f31"/><stop offset="1" stop-color="#0e3a1d"/></linearGradient><linearGradient id="nyShade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient><linearGradient id="nyTrunk" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5a3d26"/><stop offset=".4" stop-color="#8b6b4a"/><stop offset="1" stop-color="#2e1e11"/></linearGradient><linearGradient id="nyStar" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#ffd016"/><stop offset="1" stop-color="#b88700"/></linearGradient><radialGradient id="nyGlow"><stop offset="0" stop-color="#fff6c2" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd016" stop-opacity=".45"/><stop offset="1" stop-color="#ffd016" stop-opacity="0"/></radialGradient><radialGradient id="nyMound"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e8eef5" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>${Object.entries(BC).map(([k, [l, m, dk]]) => `<radialGradient id="nyB-${k}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".15" stop-color="${l}"/><stop offset=".55" stop-color="${m}"/><stop offset="1" stop-color="${dk}"/></radialGradient>`).join('')}</defs>`;
+const baubles = [[74, 30, 3.2, 'r'], [88, 50, 3.4, 'b'], [66, 56, 3.4, 'g'], [94, 82, 3.8, 's'], [64, 84, 3.8, 'r'], [78, 98, 4, 'g'], [100, 116, 4.2, 'b'], [58, 118, 4.2, 'r'], [88, 128, 4.2, 's'], [50, 150, 4.6, 'g'], [108, 152, 4.6, 'r'], [70, 154, 4.4, 'b']].map(([x, y, r, k]) => `<g class="bauble"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#nyB-${k})"/><rect x="${(x - r * .35).toFixed(1)}" y="${(y - r - 1.3).toFixed(1)}" width="${(r * .7).toFixed(1)}" height="1.8" rx=".4" fill="#d9b44a"/></g>`).join('');
+document.getElementById('nyTree').innerHTML = defs + `<rect x="72" y="150" width="16" height="34" rx="2" fill="url(#nyTrunk)"/><ellipse cx="80" cy="185" rx="66" ry="7" fill="url(#nyMound)"/>` + tiers + baubles + lights + `<circle class="halo" cx="80" cy="17" r="20" fill="url(#nyGlow)"/><path class="rays" d="${Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4, r1 = i % 2 ? 18 : 25; return `M${(80 + 12 * Math.cos(a)).toFixed(1)} ${(17 + 12 * Math.sin(a)).toFixed(1)}L${(80 + r1 * Math.cos(a)).toFixed(1)} ${(17 + r1 * Math.sin(a)).toFixed(1)}`; }).join('')}"/>` + `<polygon class="star" fill="url(#nyStar)" points="80,6 82.9,14 91.4,14.3 84.8,19.5 87.1,27.7 80,23 72.9,27.7 75.2,19.5 68.6,14.3 77.1,14"/>`;
+
+const pt = a => a.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' ');
+const box3d = (g, [x, b, w, h, c, r, nb]) => {
+  const d = w * .42, t = b - h, rb = Math.max(5, w * .13), m = x + w / 2, ea = .5 - rb / (2.2 * d), eb = .5 + rb / (2.2 * d), s = w * .2, cx = m + d / 2, cy = t - d / 4;
+  const side = [[x + w, t], [x + w + d, t - d / 2], [x + w + d, b - d / 2], [x + w, b]], top = [[x, t], [x + w, t], [x + w + d, t - d / 2], [x + d, t - d / 2]];
+  const loop = sg => `M${cx} ${cy}C${cx + sg * s * 1.2} ${cy - s * 1.25} ${cx + sg * s * 1.55} ${cy + s * .2} ${cx} ${cy}Z`;
+  return `<g class="gift" role="button" tabindex="0" aria-label="Open this gift"><rect x="${x}" y="${t}" width="${w}" height="${h}" fill="${c}"/><rect x="${m - rb / 2}" y="${t}" width="${rb}" height="${h}" fill="${r}"/><rect x="${x}" y="${t}" width="${w}" height="${h}" fill="url(#${g})"/>`
+    + `<polygon points="${pt(side)}" fill="${c}"/><polygon points="${pt([[x + w + d * ea, t - d * ea / 2], [x + w + d * eb, t - d * eb / 2], [x + w + d * eb, b - d * eb / 2], [x + w + d * ea, b - d * ea / 2]])}" fill="${r}"/><polygon points="${pt(side)}" fill="#000" opacity=".26"/>`
+    + `<polygon points="${pt(top)}" fill="${c}"/><polygon points="${pt(top)}" fill="#000" opacity=".6"/><g class="lid"><polygon points="${pt(top)}" fill="${c}"/><polygon points="${pt([[m - rb / 2, t], [m + rb / 2, t], [m + rb / 2 + d, t - d / 2], [m - rb / 2 + d, t - d / 2]])}" fill="${r}"/><polygon points="${pt([[x + d * ea, t - d * ea / 2], [x + w + d * ea, t - d * ea / 2], [x + w + d * eb, t - d * eb / 2], [x + d * eb, t - d * eb / 2]])}" fill="${r}"/><polygon points="${pt(top)}" fill="#fff" opacity=".3"/>`
+    + `<path d="M${x} ${t}H${x + w}L${x + w + d} ${t - d / 2}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".8"/>`
+    + (nb ? '' : `<g stroke="rgba(0,0,0,.25)" stroke-width=".8"><path d="${loop(-1)}" fill="${r}"/><path d="${loop(1)}" fill="${r}"/><ellipse cx="${cx}" cy="${cy}" rx="${s * .28}" ry="${s * .2}" fill="${r}"/></g>`) + '</g></g>';
+};
+const gifts = (g, boxes) => `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>` + boxes.map(bx => box3d(g, bx)).join('');
+document.getElementById('giftsL').innerHTML = gifts('gfL', [[150, 116, 40, 60, 'var(--n-p)', 'var(--y)'], [96, 118, 52, 44, 'var(--n-y)', '#fff'], [6, 132, 86, 62, 'var(--n-r)', 'var(--y)', 1], [30, 61, 40, 26, 'var(--n-g)', '#fff'], [100, 132, 64, 40, 'var(--n-b)', '#fff'], [174, 132, 46, 30, 'var(--n-g)', 'var(--n-r)']]);
+document.getElementById('giftsR').innerHTML = gifts('gfR', [[60, 120, 44, 52, 'var(--n-s)', 'var(--n-r)'], [120, 118, 56, 40, 'var(--n-p)', '#fff'], [4, 132, 60, 46, 'var(--n-y)', 'var(--n-r)'], [70, 132, 92, 56, 'var(--n-g)', '#fff', 1], [96, 66, 44, 30, 'var(--n-r)', 'var(--y)'], [182, 132, 40, 34, 'var(--n-b)', 'var(--y)']]);
+document.getElementById('giftsIL').innerHTML = gifts('gfIL', [[60, 98, 34, 40, 'var(--n-y)', 'var(--n-r)'], [10, 104, 40, 30, 'var(--n-b)', 'var(--y)'], [42, 110, 48, 26, 'var(--n-g)', 'var(--n-p)'], [96, 110, 56, 42, 'var(--n-r)', '#fff']]);
+document.getElementById('giftsIR').innerHTML = gifts('gfIR', [[70, 98, 40, 34, 'var(--n-p)', '#fff'], [104, 104, 38, 28, 'var(--n-y)', 'var(--n-b)'], [6, 108, 46, 38, 'var(--n-g)', 'var(--y)'], [48, 110, 58, 30, 'var(--n-b)', 'var(--n-r)']]);
+const rnd = (a, b) => a + Math.random() * (b - a);
+document.getElementById('nySnow').innerHTML = Array.from({ length: 340 }, () => { const t = rnd(20, 44); return `<span class="flake" style="left:${rnd(0, 100).toFixed(1)}%;top:${rnd(0, 100).toFixed(1)}%;--s:${rnd(2, 6).toFixed(1)}px;--o:${rnd(.45, .95).toFixed(2)};--t:${t.toFixed(1)}s;--d:${-rnd(0, t).toFixed(1)}s"></span>`; }).join('');
+/* ---------- gifts: open, two random fireworks, close ---------- */
+const ny = document.getElementById('newyear'), fw = document.getElementById('nyFw'), fx = fw.getContext('2d');
+const FWC = ['#FFD016', '#FFAFA3', '#80CAFF', '#FFBDF2', '#85E0A3', '#FFD966', '#ffffff'];
+let parts = [], rockets = [], fwOn = false;
+const sizeFw = () => { const r = ny.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); fw.width = r.width * dpr; fw.height = r.height * dpr; fx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+const pick = () => FWC[Math.floor(Math.random() * FWC.length)];
+const burst = (x, y) => { const c1 = pick(), c2 = pick(), n = Math.round(rnd(60, 95)), big = rnd(3.6, 5.6);
+  for (let i = 0; i < n; i++) { const a = Math.PI * 2 * i / n + rnd(-.06, .06), v = rnd(.35, 1) * big; parts.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: rnd(.011, .019), c: Math.random() < .7 ? c1 : c2 }); } };
+const fwLoop = () => {
+  fx.clearRect(0, 0, fw.width, fw.height);
+  fx.globalCompositeOperation = 'lighter'; fx.lineCap = 'round';
+  rockets = rockets.filter(r => {
+    r.p = Math.min(1, r.p + 1 / r.n);
+    const e = 1 - (1 - r.p) ** 3, e0 = 1 - (1 - Math.max(0, r.p - .14)) ** 3;
+    const x = r.x0 + (r.x1 - r.x0) * e, y = r.y0 + (r.y1 - r.y0) * e;
+    fx.globalAlpha = 1; fx.strokeStyle = '#fff6c2'; fx.lineWidth = 2.2;
+    fx.beginPath(); fx.moveTo(r.x0 + (r.x1 - r.x0) * e0, r.y0 + (r.y1 - r.y0) * e0); fx.lineTo(x, y); fx.stroke();
+    if (r.p >= 1) { burst(x, y); return false; }
+    return true;
+  });
+  parts = parts.filter(q => {
+    q.px = q.x; q.py = q.y; q.vx *= .965; q.vy = q.vy * .965 + .055; q.x += q.vx; q.y += q.vy; q.life -= q.decay;
+    if (q.life <= 0) return false;
+    fx.globalAlpha = q.life; fx.strokeStyle = q.c; fx.lineWidth = 2.2;
+    fx.beginPath(); fx.moveTo(q.px, q.py); fx.lineTo(q.x, q.y); fx.stroke();
+    return true;
+  });
+  if (rockets.length || parts.length) requestAnimationFrame(fwLoop);
+  else { fx.clearRect(0, 0, fw.width, fw.height); fwOn = false; }
+};
+const launch = (x0, y0) => {
+  const W = fw.clientWidth, H = fw.clientHeight;
+  rockets.push({ x0, y0, x1: rnd(W * .1, W * .9), y1: rnd(H * .08, H * .45), p: 0, n: Math.round(rnd(38, 54)) });
+  if (!fwOn) { fwOn = true; requestAnimationFrame(fwLoop); }
+};
+const openOne = g => {
+  if (g.classList.contains('open')) return;
+  if (!fwOn) sizeFw();
+  const nr = ny.getBoundingClientRect(), br = g.getBoundingClientRect(), x0 = br.left + br.width / 2 - nr.left, y0 = br.top - nr.top;
+  g.classList.add('open');
+  setTimeout(() => launch(x0, y0), 250);
+  setTimeout(() => launch(x0, y0), 1050);
+  setTimeout(() => g.classList.remove('open'), 3200);
+};
+const openGift = g => {
+  if (g.classList.contains('open')) return;
+  const others = [...ny.querySelectorAll('.gift:not(.open)')].filter(x => x !== g && x.getBoundingClientRect().width).sort(() => Math.random() - .5);
+  [g, ...others.slice(0, Math.random() < .5 ? 1 : 2)].forEach((b, i) => setTimeout(() => openOne(b), i * 300));
+};
+ny.addEventListener('click', e => { const g = e.target.closest('.gift'); if (g) openGift(g); });
+ny.addEventListener('keydown', e => { const g = e.target.closest('.gift'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openGift(g); } });
+frame();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
