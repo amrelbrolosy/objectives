@@ -60,12 +60,12 @@ h1,h2,h3,h4,p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
 
 <style>
 .board{padding-bottom:clamp(72px,10vw,140px)}
-.intro-hand{position:absolute;top:clamp(40px,7.4vw,92px);left:50%;transform:translateX(calc(-1 * min(40vw,440px)));rotate:-4deg}
+.intro-hand{font-size:clamp(28px,3vw,40px);margin-bottom:-14px;translate:calc(clamp(52px,10vw,128px) * -2.1) 0;rotate:-4deg}
 .side-note{position:absolute;left:0;top:64%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;rotate:-6deg;max-width:13em}
 .side-note svg{width:92px;height:46px;margin:6px 0 0 70px;overflow:visible}
 .side-note path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1) .4s}
 .side-note.in path{stroke-dashoffset:0}
-@media(max-width:1000px){.side-note{position:static;rotate:-3deg;align-items:center;text-align:center;margin-top:4px;max-width:none}.side-note svg{display:none}.intro-hand{position:static;transform:none;margin-bottom:-12px}}
+@media(max-width:1000px){.side-note{position:static;rotate:-3deg;align-items:center;text-align:center;margin-top:4px;max-width:none}.side-note svg{display:none}}
 .canvas{position:relative;max-width:1000px;margin:0 auto;aspect-ratio:1000/720}
 .note{position:absolute;width:24%;will-change:transform;text-decoration:none;color:#000}
 .card{aspect-ratio:1;display:flex;flex-direction:column;gap:8px;padding:clamp(14px,2vw,20px);background:var(--c);box-shadow:0 8px 10px rgba(0,0,0,.08),0 3px 5px rgba(0,0,0,.04),0 2.5px 2px rgba(0,0,0,.02)}
@@ -78,7 +78,7 @@ h1,h2,h3,h4,p{margin:0}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
   <div class="wrap">
     <div class="head">
       <p class="hand intro-hand">Introducing my…</p>
-      <h1 class="big">Next 12 Months</h1>
+      <h1 class="big">Goals and Objectives</h1>
       <p class="lead"><em>Nine objectives under three pillars</em>, for my goal-setting discussion with Heba on 17 December 2026, 3:30 PM to 4:00 PM.</p>
       <a class="pill" href="#p1">Explore the objectives</a>
       <div class="side-note hand" id="sideNote">Outcomes, measures and targets are proposals for us to agree
